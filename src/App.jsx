@@ -15,6 +15,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import { CATEGORIES } from './data/siteData';
 import AboutUs from "./components/AboutUs";
+import Admin from './components/Admin';
 
 const readLocation = () => `${window.location.pathname}${window.location.search}${window.location.hash}`;
 
@@ -84,6 +85,8 @@ export default function App() {
     document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, [currentLocation]);
+
+  if (path === '/admin') return <Admin />;
 
   return (
     <div className={path === '/' ? 'home-page flex min-h-screen flex-col' : 'flex min-h-screen flex-col'}>
