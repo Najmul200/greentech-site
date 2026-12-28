@@ -8,7 +8,7 @@ export const SITE = {
   email: 'asgreen013@gmail.com',
   address: 'Dhaka, Bangladesh',
   facebook: 'https://www.facebook.com/profile.php?id=100063662642392',
-  instagram: 'https://www.instagram.com/asgreen013/',
+  instagram: 'https://www.instagram.com/asgreentechologysolution/',
   youtube: 'https://www.youtube.com/@abusayed6394',
   founded: 'XXXX', // TODO: your real founding year
   area: 'X,000 sq. m.', // TODO: your real factory area

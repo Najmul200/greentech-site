@@ -21,7 +21,7 @@ export default function Footer() {
   const contactIcons = [
     {
       label: 'GreenTech on Facebook',
-      href: SITE.facebook,
+      href: `https://m.me/${new URL(SITE.facebook).searchParams.get('id')}`,
       icon: (
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
           <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4Z" />
@@ -31,7 +31,7 @@ export default function Footer() {
     },
     {
       label: 'GreenTech on Instagram',
-      href: SITE.instagram,
+      href: `https://ig.me/m/${new URL(SITE.instagram).pathname.split('/').filter(Boolean)[0]}`,
       icon: (
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
           <rect x="3" y="3" width="18" height="18" rx="5" />
