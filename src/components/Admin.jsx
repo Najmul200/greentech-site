@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react';
 import { hasSupabaseConfig, supabase } from '../lib/supabase';
 import ProductsAdmin from './ProductsAdmin';
+import SiteContentAdmin from './SiteContentAdmin';
 
 const ADMIN_EMAIL = 'asgreen013@gmail.com';
 
 const sections = [
   { name: 'Overview', mark: 'OV', enabled: true },
   { name: 'Products', mark: 'PR', enabled: true },
-  { name: 'Categories', mark: 'CA', phase: 'Phase 3' },
-  { name: 'Slider', mark: 'SL', phase: 'Phase 3' },
-  { name: 'About Us', mark: 'AU', phase: 'Phase 3' },
-  { name: 'Settings', mark: 'ST', phase: 'Phase 3' },
+  { name: 'Categories', mark: 'CA', enabled: true },
+  { name: 'Slider', mark: 'SL', enabled: true },
+  { name: 'About Us', mark: 'AU', enabled: true },
+  { name: 'Settings', mark: 'ST', enabled: true },
 ];
 
 function AdminLogin({ error, busy, onSubmit, configReady }) {
@@ -107,47 +108,12 @@ function AdminHome({ email, onSignOut, busy, activePage, setActivePage }) {
             <div>
               <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-emerald-700">Admin workspace</p>
               <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-950">{activePage}</h1>
-              <p className="mt-2 text-sm text-slate-600">{activePage === 'Products' ? 'Manage products that appear on the GreenTech website.' : 'Your admin workspace for the GreenTech website.'}</p>
+              <p className="mt-2 text-sm text-slate-600">{activePage === 'Products' ? 'Manage products that appear on the GreenTech website.' : activePage === 'Overview' ? 'Counts for the products and content on your website.' : `Manage ${activePage.toLowerCase()} content for the GreenTech website.`}</p>
             </div>
             <span className="inline-flex min-h-9 w-fit items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 text-xs font-extrabold text-emerald-800"><span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />Signed in</span>
           </div>
 
-          {activePage === 'Products' ? <ProductsAdmin /> : <><section aria-labelledby="phase-one-title" className="mt-7 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-              <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-emerald-50 text-lg font-extrabold text-emerald-800" aria-hidden="true">1</div>
-              <div className="min-w-0">
-                <h2 id="phase-one-title" className="text-lg font-extrabold text-slate-950">Supabase login connected</h2>
-                <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">Products now load from Supabase. The remaining site content will move into the dashboard in Phase 3.</p>
-                <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                    <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Signed in as</p>
-                    <p className="mt-1 break-all text-sm font-extrabold text-slate-900">{email}</p>
-                  </div>
-                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                    <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Next phase</p>
-                    <p className="mt-1 text-sm font-extrabold text-slate-900">Site content (Phase 3)</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section aria-labelledby="admin-pages-title" className="mt-8">
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                <h2 id="admin-pages-title" className="text-lg font-extrabold text-slate-950">Admin pages</h2>
-                <p className="mt-1 text-sm text-slate-600">Each area will become available in its planned phase.</p>
-              </div>
-            </div>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {sections.slice(1).map((section) => (
-                <button type="button" key={section.name} disabled={!section.enabled} onClick={() => setActivePage(section.name)} className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:border-emerald-200 hover:bg-emerald-50/30 disabled:cursor-default disabled:hover:border-slate-200 disabled:hover:bg-white">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-slate-100 text-[10px] font-extrabold text-slate-500" aria-hidden="true">{section.mark}</span>
-                  <div className="min-w-0"><h3 className="text-sm font-extrabold text-slate-900">{section.name}</h3><p className="mt-0.5 text-xs text-slate-500">{section.enabled ? 'Manage product catalogue' : `Coming in ${section.phase}`}</p></div>
-                </button>
-              ))}
-            </div>
-          </section></>}
+          {activePage === 'Products' ? <ProductsAdmin /> : activePage === 'Overview' ? <SiteContentAdmin page="Overview" /> : <SiteContentAdmin page={activePage} />}
         </div>
       </main>
     </div>

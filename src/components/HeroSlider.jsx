@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { SLIDES } from '../data/siteData';
+import { useSiteContent } from '../data/SiteContentContext';
 
 export default function HeroSlider({ products = [] }) {
+  const { slides: siteSlides } = useSiteContent();
   const slides = useMemo(() => [
-    ...SLIDES,
+    ...siteSlides,
     ...products.filter((product) => product.showInSlider && product.isVisible).map((product) => ({
       key: `product-${product.id}`,
       src: product.img,
@@ -14,7 +15,7 @@ export default function HeroSlider({ products = [] }) {
       action: 'View product',
       href: `/products/${product.id}?from=%2F`,
     })),
-  ], [products]);
+  ], [products, siteSlides]);
   const [i, setI] = useState(0);
   const pointerStart = useRef(null);
 

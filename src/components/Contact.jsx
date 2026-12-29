@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { SITE } from '../data/siteData';
+import { useSiteContent } from '../data/SiteContentContext';
 
 export default function Contact() {
+  const { settings: SITE } = useSiteContent();
   const [sent, setSent] = useState(false);
   const whatsappUrl = `https://wa.me/${SITE.phone.replace(/\D/g, '')}`;
-  const facebookPageId = new URL(SITE.facebook).searchParams.get('id');
-  const messengerUrl = `https://m.me/${facebookPageId}`;
+  const facebookPageId = (() => { try { return new URL(SITE.facebook).searchParams.get('id'); } catch { return ''; } })();
+  const messengerUrl = facebookPageId ? `https://m.me/${facebookPageId}` : SITE.facebook || '#';
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
   const [wechatOpen, setWechatOpen] = useState(false);

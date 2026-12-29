@@ -1,10 +1,14 @@
 import { useState } from 'react';
-import { NAV, SITE } from '../data/siteData';
+import { NAV } from '../data/siteData';
+import { useSiteContent } from '../data/SiteContentContext';
 
 export default function Footer() {
+  const { settings: SITE } = useSiteContent();
   const [wechatOpen, setWechatOpen] = useState(false);
   const [wechatCopied, setWechatCopied] = useState(false);
   const whatsappUrl = `https://wa.me/${SITE.phone.replace(/\D/g, '')}`;
+  const facebookProfile = (() => { try { return new URL(SITE.facebook); } catch { return null; } })();
+  const instagramProfile = (() => { try { return new URL(SITE.instagram); } catch { return null; } })();
   const openWechatContact = (event) => {
     event.preventDefault();
     setWechatCopied(false);
@@ -21,7 +25,7 @@ export default function Footer() {
   const contactIcons = [
     {
       label: 'GreenTech on Facebook',
-      href: `https://m.me/${new URL(SITE.facebook).searchParams.get('id')}`,
+      href: facebookProfile?.searchParams.get('id') ? `https://m.me/${facebookProfile.searchParams.get('id')}` : SITE.facebook || '#',
       icon: (
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
           <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4Z" />
@@ -31,7 +35,7 @@ export default function Footer() {
     },
     {
       label: 'GreenTech on Instagram',
-      href: `https://ig.me/m/${new URL(SITE.instagram).pathname.split('/').filter(Boolean)[0]}`,
+      href: instagramProfile?.pathname.split('/').filter(Boolean)[0] ? `https://ig.me/m/${instagramProfile.pathname.split('/').filter(Boolean)[0]}` : SITE.instagram || '#',
       icon: (
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
           <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -83,7 +87,7 @@ export default function Footer() {
     <footer className="bg-[#0B1F33] text-slate-100">
       <div className="reveal section-shell grid items-start gap-6 py-8 sm:grid-cols-2 sm:py-10 lg:grid-cols-4 lg:gap-8 lg:py-11">
         <div>
-          <img src="/images/logo-clean.png" alt={`${SITE.name} logo`} className="h-[68px] w-auto rounded-lg bg-white px-4 py-2" />
+          <img src={SITE.logo} alt={`${SITE.name} logo`} className="h-[68px] w-auto rounded-lg bg-white px-4 py-2" />
           <p className="footer-company-intro">
             <span>Battery chargers, controllers and power</span>
             <span>solutions for electric vehicles.</span>

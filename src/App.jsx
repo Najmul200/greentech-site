@@ -14,6 +14,8 @@ import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import { CATEGORIES } from './data/siteData';
+import { SiteContentContext } from './data/SiteContentContext';
+import { DEFAULT_SITE_CONTENT, explainSiteError, fetchSiteContent } from './lib/siteContent';
 import AboutUs from "./components/AboutUs";
 import Admin from './components/Admin';
 import { explainProductError, fetchProductById, fetchProducts } from './lib/products';
@@ -28,13 +30,32 @@ export default function App() {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [selectedProductLoading, setSelectedProductLoading] = useState(false);
   const [selectedProductError, setSelectedProductError] = useState('');
+  const [siteContent, setSiteContent] = useState(DEFAULT_SITE_CONTENT);
+  const [siteContentLoading, setSiteContentLoading] = useState(true);
+  const [siteContentError, setSiteContentError] = useState('');
   const route = new URL(currentLocation, window.location.origin);
   const path = route.pathname.replace(/\/+$/, '') || '/';
   const queryCategory = route.searchParams.get('category');
   const requestedGroup = route.searchParams.get('group') || '';
-  const requestedCategory = CATEGORIES.includes(queryCategory) ? queryCategory : 'All';
+  const knownCategories = new Set(['All', ...siteContent.categories.map((category) => category.name), ...CATEGORIES]);
+  const requestedCategory = knownCategories.has(queryCategory) ? queryCategory : 'All';
   const isProductsPage = path === '/products';
   const productDetailsMatch = path.match(/^\/products\/(\d+)$/);
+
+  useEffect(() => {
+    let active = true;
+    fetchSiteContent().then((content) => {
+      if (active) {
+        setSiteContent(content);
+        setSiteContentError('');
+      }
+    }).catch((error) => {
+      if (active) setSiteContentError(explainSiteError(error));
+    }).finally(() => {
+      if (active) setSiteContentLoading(false);
+    });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     if (path !== '/' && !isProductsPage) return undefined;
@@ -144,10 +165,13 @@ export default function App() {
   if (path === '/admin') return <Admin />;
 
   return (
+    <SiteContentContext.Provider value={siteContent}>
     <div className={path === '/' ? 'home-page flex min-h-screen flex-col' : 'flex min-h-screen flex-col'}>
       <Seo />
       <Header />
       <main className="flex-1">
+        {siteContentLoading && <p className="sr-only" role="status">Loading website content…</p>}
+        {siteContentError && <p className="mx-auto mt-3 max-w-7xl px-4 text-sm text-amber-800" role="status">Showing the saved site defaults because Supabase content could not load: {siteContentError}</p>}
         {path === '/' && (
           <>
             <HeroSlider products={products} />
@@ -180,5 +204,6 @@ export default function App() {
       </main>
       <Footer />
     </div>
+    </SiteContentContext.Provider>
   );
 }

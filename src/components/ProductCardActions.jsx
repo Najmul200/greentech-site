@@ -1,6 +1,7 @@
-import { SITE } from '../data/siteData';
+import { useSiteContent } from '../data/SiteContentContext';
 
 export default function ProductCardActions({ viewHref, productName, category }) {
+  const { settings: SITE } = useSiteContent();
   const phone = SITE.phone.replace(/\D/g, '');
   const message = `Hello, I am interested in ${productName} (${category}). Please share the price and more details.`;
   const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;

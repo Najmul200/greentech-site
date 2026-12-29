@@ -76,48 +76,9 @@ create trigger products_set_updated_at
   before update on public.products
   for each row execute function public.set_products_updated_at();
 
-insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values (
-  'product-images',
-  'product-images',
-  false,
-  8388608,
-  array['image/jpeg', 'image/png', 'image/webp', 'image/gif']
-)
-on conflict (id) do update
-set public = false,
-    file_size_limit = excluded.file_size_limit,
-    allowed_mime_types = excluded.allowed_mime_types;
-
-drop policy if exists "Read visible product images or admin images" on storage.objects;
-create policy "Read visible product images or admin images"
-  on storage.objects for select to anon, authenticated
-  using (
-    bucket_id = 'product-images'
-    and (
-      (select public.is_greentech_admin())
-      or exists (
-        select 1 from public.products p
-        where p.image_path = storage.objects.name and p.is_visible
-      )
-    )
-  );
-
-drop policy if exists "Only GreenTech admin can upload product images" on storage.objects;
-create policy "Only GreenTech admin can upload product images"
-  on storage.objects for insert to authenticated
-  with check (bucket_id = 'product-images' and (select public.is_greentech_admin()));
-
-drop policy if exists "Only GreenTech admin can update product images" on storage.objects;
-create policy "Only GreenTech admin can update product images"
-  on storage.objects for update to authenticated
-  using (bucket_id = 'product-images' and (select public.is_greentech_admin()))
-  with check (bucket_id = 'product-images' and (select public.is_greentech_admin()));
-
-drop policy if exists "Only GreenTech admin can delete product images" on storage.objects;
-create policy "Only GreenTech admin can delete product images"
-  on storage.objects for delete to authenticated
-  using (bucket_id = 'product-images' and (select public.is_greentech_admin()));
+-- Storage buckets and storage.objects policies are deliberately left alone.
+-- The existing Phase 2 product-images setup remains in place. Phase 3 site
+-- media uses the site-content bucket created through the Storage dashboard.
 
 -- Existing catalogue from src/data/siteData.js. ON CONFLICT keeps this safe to
 -- run again without replacing later edits made in the admin dashboard.
@@ -177,64 +138,151 @@ values
   (24, '1 KW Solar Inverter', 'Solar Inverters', 'A 1 kW inverter option for your solar power conversion needs.', '/images/Gemini_Generated_Image_dbh6sadbh6sadbh6 (3).jfif', '[]'::jsonb, 240, true)
 on conflict (id) do nothing;
 
--- Match the existing homepage cards to their product rows. This only fills
--- blank groups, so later admin choices are not overwritten when this file runs again.
-update public.products
-set card_group = case
-  when id in (1, 2) then 'Dry Battery Charger'
-  when id in (3, 4, 5) then 'Fast Battery Charger'
-  when id in (8, 9) then 'Lithium Battery Charger'
-  when id = 13 then 'Scooty Battery'
-  when id = 14 then 'Easy Bike Battery'
-  when id = 15 then 'Misuk Battery'
-  when id = 16 then 'IPS Battery'
-  when id = 17 then 'Easy Bike Motor Controller'
-  when id = 18 then 'Misuk Motor Controller'
-  when id = 19 then 'Cell'
-  when id = 20 then 'BMS'
-  when id = 21 then 'Anderson'
-  when id = 22 then 'JK Display'
-  when id = 23 then 'Model'
-  when id = 24 then '1 KW'
-  else card_group
-end
-where card_group is null and id between 1 and 24;
-
--- These charger specs were previously hardcoded in ProductDetails.jsx.
--- Preserve all six model groups and their original values for each charger.
-with charger_models (model_order, model, power, size, voltage, current) as (
-  values
-    (1, '48V3A', '200W', '168mm*78mm*57mm', 'DC 48 - 58.8V', 'DC 3.0±0.2A'),
-    (2, '48V4A', '280W', '170mm*90mm*67mm', 'DC 48V-58.8V', 'DC 4.0±0.2A'),
-    (3, '60V3A', '250W', '168mm*78mm*57mm', 'DC 60V-73.8V', 'DC 3.0±0.2A'),
-    (4, '60V4A', '330W', '177mm*90mm*67mm', 'DC 60V-73.8V', 'DC 4.0±0.2A'),
-    (5, '72V3A', '300W', '168mm*78mm*57mm', 'DC 72V-58.8V', 'DC 3.0±0.2A'),
-    (6, '72V4A', '400W', '177mm*90mm*67mm', 'DC 72V-88.8V', 'DC 4.0±0.2A')
-), model_specifications as (
-  select m.model_order, m.model,
-    jsonb_build_array(
-      jsonb_build_object('label', 'Product model', 'value', m.model),
-      jsonb_build_object('label', 'Input power', 'value', m.power),
-      jsonb_build_object('label', 'Input voltage', 'value', '220V ~ 50HZ'),
-      jsonb_build_object('label', 'Product size', 'value', m.size),
-      jsonb_build_object('label', 'Output voltage', 'value', m.voltage),
-      jsonb_build_object('label', 'Output current', 'value', m.current)
-    ) as rows
-  from charger_models m
-), all_charger_specifications as (
-  select coalesce(jsonb_agg(
-    jsonb_build_object('group', model, 'label', row_item ->> 'label', 'value', row_item ->> 'value')
-    order by model_order, row_order
-  ), '[]'::jsonb) as rows
-  from model_specifications
-  cross join lateral jsonb_array_elements(model_specifications.rows) with ordinality as spec(row_item, row_order)
-)
-update public.products p
-set specifications = all_charger_specifications.rows
-from all_charger_specifications
-where p.category in ('Dry Battery Chargers', 'Chargers', 'Lithium Chargers', '12V Chargers', 'Digital Display Chargers')
-  and p.id between 1 and 10
-  and p.specifications = '[]'::jsonb;
-
 select setval(pg_get_serial_sequence('public.products', 'id'), greatest((select coalesce(max(id), 1) from public.products), 1), true);
+
+-- Phase 3: editable site content. Seed rows use ON CONFLICT DO NOTHING so
+-- rerunning this file never replaces edits made in the admin dashboard.
+create table if not exists public.site_settings (
+  id text primary key check (id = 'main'),
+  name text not null,
+  phone text not null default '',
+  phone_display text not null default '',
+  phone2 text not null default '',
+  wechat_phone text not null default '',
+  email text not null default '',
+  address text not null default '',
+  facebook text not null default '',
+  instagram text not null default '',
+  youtube text not null default '',
+  logo_path text not null default '/images/logo-clean.png',
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.site_slides (
+  id bigint generated by default as identity primary key,
+  legacy_key text,
+  image_path text not null,
+  alt text not null default '',
+  eyebrow text not null default '',
+  title text not null,
+  description text not null default '',
+  action text not null default 'Learn more',
+  href text not null default '/',
+  details_href text not null default '',
+  sort_order integer not null default 0,
+  is_visible boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.site_slides add column if not exists legacy_key text;
+create unique index if not exists site_slides_legacy_key_uq on public.site_slides (legacy_key);
+create index if not exists site_slides_public_order_idx on public.site_slides (is_visible, sort_order, id);
+
+create table if not exists public.site_about (
+  id text primary key check (id = 'main'),
+  heading text not null,
+  paragraphs jsonb not null default '[]'::jsonb check (jsonb_typeof(paragraphs) = 'array'),
+  stats jsonb not null default '[]'::jsonb check (jsonb_typeof(stats) = 'array'),
+  photos jsonb not null default '[]'::jsonb check (jsonb_typeof(photos) = 'array'),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.site_categories (
+  name text primary key check (char_length(trim(name)) between 1 and 100),
+  sort_order integer not null default 0,
+  is_visible boolean not null default true,
+  is_locked boolean not null default false,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists site_categories_public_order_idx on public.site_categories (is_visible, sort_order, name);
+
+alter table public.site_settings enable row level security;
+alter table public.site_slides enable row level security;
+alter table public.site_about enable row level security;
+alter table public.site_categories enable row level security;
+grant select on public.site_settings, public.site_slides, public.site_about, public.site_categories to anon, authenticated;
+grant insert, update, delete on public.site_settings, public.site_slides, public.site_about, public.site_categories to authenticated;
+
+drop policy if exists "Public can read site settings" on public.site_settings;
+create policy "Public can read site settings" on public.site_settings for select to anon, authenticated using (true);
+drop policy if exists "Only GreenTech admin manages site settings" on public.site_settings;
+create policy "Only GreenTech admin manages site settings" on public.site_settings for all to authenticated using ((select public.is_greentech_admin())) with check ((select public.is_greentech_admin()));
+
+drop policy if exists "Visible slides are public; admin can read all" on public.site_slides;
+create policy "Visible slides are public; admin can read all" on public.site_slides for select to anon, authenticated using (is_visible or (select public.is_greentech_admin()));
+drop policy if exists "Only GreenTech admin manages slides" on public.site_slides;
+create policy "Only GreenTech admin manages slides" on public.site_slides for all to authenticated using ((select public.is_greentech_admin())) with check ((select public.is_greentech_admin()));
+
+drop policy if exists "Public can read About content" on public.site_about;
+create policy "Public can read About content" on public.site_about for select to anon, authenticated using (true);
+drop policy if exists "Only GreenTech admin manages About content" on public.site_about;
+create policy "Only GreenTech admin manages About content" on public.site_about for all to authenticated using ((select public.is_greentech_admin())) with check ((select public.is_greentech_admin()));
+
+drop policy if exists "Visible categories are public; admin can read all" on public.site_categories;
+create policy "Visible categories are public; admin can read all" on public.site_categories for select to anon, authenticated using (is_visible or (select public.is_greentech_admin()));
+drop policy if exists "Only GreenTech admin manages categories" on public.site_categories;
+create policy "Only GreenTech admin manages categories" on public.site_categories for all to authenticated using ((select public.is_greentech_admin())) with check ((select public.is_greentech_admin()));
+
+do $$
+begin
+  -- site_settings/main is the Phase 3 seed marker. If it exists, do not
+  -- recreate content removed or changed later in the dashboard.
+  if not exists (select 1 from public.site_settings where id = 'main') then
+insert into public.site_settings (id, name, phone, phone_display, phone2, wechat_phone, email, address, facebook, instagram, youtube, logo_path)
+values ('main', 'A GreenTech Solution', '+8801966433392', '01966433392', '01349314400', '+8618355005262', 'asgreen013@gmail.com', 'Dhaka, Bangladesh', 'https://www.facebook.com/profile.php?id=100063662642392', 'https://www.instagram.com/asgreentechologysolution/', 'https://www.youtube.com/@abusayed6394', '/images/logo-clean.png')
+on conflict (id) do nothing;
+
+insert into public.site_slides (legacy_key, image_path, alt, eyebrow, title, description, action, href, details_href, sort_order)
+values
+  ('home-1', '/images/Gemini_Generated_Image_dbh6sadbh6sadbh6.jfif', 'Blue GreenTech battery charger displayed in a factory', 'A GREENTECH SOLUTION', 'Power you can rely on.', 'Smart battery charging, built for dependable everyday performance.', 'Explore chargers', '/products?category=Chargers', '/products/4?from=%2F', 10),
+  ('home-2', '/images/Gemini_Generated_Image_dbh6sadbh6sadbh6 (2).jfif', 'Blue fast charger with retail packaging', 'SMART CHARGING', 'Reliable power. Longer life.', 'Discover chargers with intelligent control and overcharge protection.', 'Shop dry battery chargers', '/products?category=Dry%20Battery%20Chargers', '/products/1?from=%2F', 20),
+  ('home-3', '/images/Gemini_Generated_Image_dbh6sadbh6sadbh6 (3).jfif', 'Fast lithium battery charger', 'MADE FOR LITHIUM', 'The right charge for every journey.', 'Explore charging solutions for lithium battery applications.', 'View lithium chargers', '/products?category=Lithium%20Chargers', '/products/8?from=%2F', 30),
+  ('home-4', '/images/Gemini_Generated_Image_o7metvo7metvo7me.jfif', 'Battery chargers on a production testing line', 'QUALITY IN EVERY DETAIL', 'Tested for dependable performance.', 'Careful production and testing help us deliver reliable power solutions.', 'About our company', '/about', '/about', 40),
+  ('home-5', '/images/Gemini_Generated_Image_sizvaasizvaasizv.jfif', 'Chargers being aging-tested in the factory', 'BUILT WITH CARE', 'Quality you can count on.', 'Learn more about the people and process behind our products.', 'Meet GreenTech', '/about', '/about', 50)
+on conflict (legacy_key) do nothing;
+
+insert into public.site_about (id, heading, paragraphs, stats, photos)
+values (
+  'main',
+  'A GreenTech Solution',
+  '["A GreenTech Solution is a professional, market-oriented electronic components company. We focus on the research and production of lead acid battery chargers, lead acid battery charging equipment, lithium battery chargers, lithium battery charging equipment, 12V chargers, controllers, converters and inverters.", "Our factory is equipped with lean production lines, automatic SMT (patch) production, automatic high-speed insertion machines and a variety of precision testing equipment, including multi-station aging cabinets. A strong and effective manufacturing chain gives us a solid foundation for sustainable development.", "We will continue to work hard to create a better future together with you!"]'::jsonb,
+  '[["MCU", "Smart control"], ["100%", "Aging tested"], ["24/7", "WhatsApp support"]]'::jsonb,
+  '[{"section":"hero","src":"/about/factory.jpg","alt":"Chargers and aging test cabinets at the factory","caption":""},{"section":"products","src":"/about/motors.jpg","alt":"Motors","caption":"Motors"},{"section":"products","src":"/about/chargers.jpg","alt":"Battery chargers","caption":"Battery chargers"},{"section":"products","src":"/about/expo.jpg","alt":"Discussing lithium batteries at an expo","caption":"Discussing lithium batteries at an expo"},{"section":"factory","src":"/about/line.jpg","alt":"Production line","caption":"Production line"},{"section":"factory","src":"/about/loading.jpg","alt":"Container loading","caption":"Container loading"},{"section":"china","src":"/about/china-factory.png","alt":"Hongjian Electronic China factory exterior, showroom and reception","caption":""},{"section":"partners","src":"/about/team.jpg","alt":"At the Hongjian Electronic office","caption":"At the Hongjian Electronic office"},{"section":"partners","src":"/about/team2.jpg","alt":"With the Hongjian Electronic team","caption":"With the Hongjian Electronic team"},{"section":"partners","src":"/about/partner.jpg","alt":"Factory visit","caption":"Factory visit"},{"section":"partners2","src":"/about/vehicles.jpg","alt":"Electric three-wheelers ready for delivery","caption":"Electric three-wheelers ready for delivery"},{"section":"partners2","src":"/about/shanghai.jpg","alt":"Visit to Shanghai","caption":"Visit to Shanghai"}]'::jsonb
+)
+on conflict (id) do nothing;
+
+insert into public.site_categories (name, sort_order, is_visible, is_locked)
+values
+  ('Dry Battery Chargers', 10, true, true), ('Chargers', 20, true, true), ('Lithium Chargers', 30, true, true),
+  ('12V Chargers', 40, true, false), ('Digital Display Chargers', 50, true, false), ('Controllers', 60, true, false),
+  ('Converters', 70, true, false), ('Batteries', 80, true, true), ('Motor Controllers', 90, true, true),
+  ('Lithium Accessories', 100, true, true), ('Solar Inverters', 110, true, true)
+on conflict (name) do nothing;
+  end if;
+end;
+$$;
+
+create or replace function public.rename_site_category(old_name text, new_name text)
+returns void
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if not (select public.is_greentech_admin()) then
+    raise exception 'Only the GreenTech admin can rename categories';
+  end if;
+  if char_length(trim(new_name)) not between 1 and 100 then
+    raise exception 'Category name must be between 1 and 100 characters';
+  end if;
+  if exists (select 1 from public.site_categories where name = old_name and is_locked) then
+    raise exception 'Homepage categories and cards are fixed';
+  end if;
+  update public.products set category = trim(new_name) where category = old_name;
+  update public.site_categories set name = trim(new_name), updated_at = now() where name = old_name and not is_locked;
+  if not found then raise exception 'Category was not found'; end if;
+end;
+$$;
+revoke all on function public.rename_site_category(text, text) from public;
+grant execute on function public.rename_site_category(text, text) to authenticated;
 

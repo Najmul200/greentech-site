@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { SITE } from '../data/siteData';
+import { useSiteContent } from '../data/SiteContentContext';
 
 const PRODUCT_IMAGE_VIEWS = [
   { key: 'full', label: 'Full product image', position: '50% 50%', zoom: 1, fit: 'contain' },
@@ -9,6 +9,7 @@ const PRODUCT_IMAGE_VIEWS = [
 ];
 
 export default function ProductDetails({ productId, product, loading, error }) {
+  const { settings: SITE } = useSiteContent();
   const [selectedImage, setSelectedImage] = useState(0);
   const [imageFailed, setImageFailed] = useState(false);
   const requestedReturn = new URLSearchParams(window.location.search).get('from');

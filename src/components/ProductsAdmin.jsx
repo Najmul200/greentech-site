@@ -3,6 +3,7 @@ import { CATEGORIES } from '../data/siteData';
 import { PRODUCT_CARD_GROUPS } from '../data/productCardGroups';
 import { explainProductError, fetchProducts, invalidateProductsCache, isStoredProductImage, toProductRow } from '../lib/products';
 import { supabase } from '../lib/supabase';
+import { fetchCategories } from '../lib/siteContent';
 
 const BUCKET = 'product-images';
 const emptyProduct = (sortOrder) => ({
@@ -94,6 +95,7 @@ export default function ProductsAdmin() {
   const [formError, setFormError] = useState('');
   const [saving, setSaving] = useState(false);
   const [rowBusy, setRowBusy] = useState(null);
+  const [categoryOptions, setCategoryOptions] = useState(CATEGORIES.filter((value) => value !== 'All'));
 
   const loadProducts = async () => {
     setLoading(true);
@@ -107,9 +109,18 @@ export default function ProductsAdmin() {
     }
   };
 
-  useEffect(() => { loadProducts(); }, []);
+  const loadCategories = async () => {
+    try {
+      const rows = await fetchCategories();
+      if (rows.length) setCategoryOptions(rows.map((row) => row.name));
+    } catch (error) {
+      setPageError(explainProductError(error));
+    }
+  };
 
-  const categories = useMemo(() => [...new Set([...CATEGORIES.filter((value) => value !== 'All'), ...products.map((product) => product.cat)])].sort((a, b) => a.localeCompare(b)), [products]);
+  useEffect(() => { loadProducts(); loadCategories(); }, []);
+
+  const categories = useMemo(() => [...new Set([...categoryOptions, ...products.map((product) => product.cat)])].sort((a, b) => a.localeCompare(b)), [categoryOptions, products]);
   const filteredProducts = products.filter((product) => `${product.name} ${product.cat}`.toLowerCase().includes(search.trim().toLowerCase()));
   const visibleCount = products.filter((product) => product.isVisible).length;
 

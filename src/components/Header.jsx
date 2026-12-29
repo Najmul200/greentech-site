@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
-import { NAV, SITE } from '../data/siteData';
+import { NAV } from '../data/siteData';
+import { useSiteContent } from '../data/SiteContentContext';
 
 export default function Header() {
+  const { settings: SITE } = useSiteContent();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const active = window.location.pathname.replace(/\/+$/, '') || '/';
@@ -20,7 +22,7 @@ export default function Header() {
         <a href="/" aria-label={`${SITE.name} home`} className="brand-logo-link min-w-0 shrink-0 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700">
           <span className="brand-logo-frame">
             <img
-              src="/images/logo-clean.png"
+              src={SITE.logo}
               alt={`${SITE.name} logo`}
               className="brand-logo block h-11 w-auto max-w-[52vw] object-contain sm:h-12 sm:max-w-none"
             />
