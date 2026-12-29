@@ -149,7 +149,53 @@
 .hero-copy-item:nth-child(3) { animation-delay: 200ms; }
 .hero-copy-item:nth-child(4) { animation-delay: 300ms; }
 
-.hero-slider-photo { background: #aaa; }
+.hero-slider-shell { background: linear-gradient(120deg, #0b302a, #0b1f33 55%, #075b56); }
+.hero-slider-stage { background: #0b302a; }
+.hero-slider-photo { background: transparent; }
+.hero-water-layer {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 18% 15%, rgba(110, 231, 183, .52), transparent 34%),
+    radial-gradient(ellipse at 78% 84%, rgba(45, 212, 191, .38), transparent 38%),
+    linear-gradient(135deg, #0b302a 0%, #0c3945 48%, #0b1f33 100%);
+}
+.hero-water-layer::before,
+.hero-water-layer::after {
+  position: absolute;
+  inset: -35%;
+  content: "";
+  opacity: .55;
+  animation-play-state: paused;
+}
+.hero-water-layer::before {
+  background:
+    repeating-linear-gradient(169deg, transparent 0 33px, rgba(167, 243, 208, .12) 34px, transparent 36px 74px),
+    repeating-linear-gradient(7deg, transparent 0 57px, rgba(94, 234, 212, .1) 58px, transparent 60px 118px);
+  filter: blur(5px);
+  animation: hero-water-flow 34s ease-in-out infinite alternate;
+}
+.hero-water-layer::after {
+  background:
+    radial-gradient(ellipse at 24% 35%, rgba(209, 250, 229, .3), transparent 18%),
+    radial-gradient(ellipse at 73% 64%, rgba(153, 246, 228, .23), transparent 20%),
+    radial-gradient(ellipse at 52% 9%, rgba(255, 255, 255, .13), transparent 22%);
+  filter: blur(17px);
+  animation: hero-water-glint 22s ease-in-out infinite alternate;
+}
+.hero-water-layer.is-active::before,
+.hero-water-layer.is-active::after { animation-play-state: running; }
+@keyframes hero-water-flow {
+  from { transform: translate3d(-2%, -1%, 0) rotate(-2deg); }
+  to { transform: translate3d(2%, 1%, 0) rotate(2deg); }
+}
+@keyframes hero-water-glint {
+  from { transform: translate3d(-3%, 1%, 0) scale(.96); }
+  to { transform: translate3d(3%, -1%, 0) scale(1.04); }
+}
 .hero-coverflow-card {
   transform: translate(-50%, -50%) translateX(var(--slide-shift)) scale(var(--slide-scale)) rotateY(var(--slide-angle));
   transform-style: preserve-3d;
@@ -876,6 +922,10 @@
 }
 
 @media (max-width: 639px) {
+  .hero-water-layer::before,
+  .hero-water-layer::after,
+  .hero-water-layer::before { opacity: .32; }
+  .hero-water-layer::after { opacity: .36; }
   .hero-coverflow-card {
     transform: translate(-50%, -50%) translateX(var(--slide-shift-mobile)) scale(var(--slide-scale)) rotateY(var(--slide-angle));
   }
@@ -891,6 +941,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-water-layer::before,
+  .hero-water-layer::after,
   .product-category-card,
   .product-category-card:hover {
     transform: none;

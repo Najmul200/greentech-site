@@ -18,6 +18,8 @@ export default function HeroSlider({ products = [] }) {
   ], [products, siteSlides]);
   const [i, setI] = useState(0);
   const pointerStart = useRef(null);
+  const stageRef = useRef(null);
+  const [waterInView, setWaterInView] = useState(false);
 
   useEffect(() => {
     setI((current) => Math.min(current, Math.max(0, slides.length - 1)));
@@ -28,6 +30,18 @@ export default function HeroSlider({ products = [] }) {
     const timer = window.setInterval(() => setI((current) => (current + 1) % slides.length), 3800);
     return () => window.clearInterval(timer);
   }, [slides.length]);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return undefined;
+    if (!('IntersectionObserver' in window)) {
+      setWaterInView(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(([entry]) => setWaterInView(entry.isIntersecting), { threshold: 0.08 });
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
 
   const go = (direction) => setI((current) => (current + direction + slides.length) % slides.length);
   const handlePointerDown = (event) => {
@@ -42,17 +56,20 @@ export default function HeroSlider({ products = [] }) {
     pointerStart.current = null;
     if (Math.abs(deltaX) >= 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) go(deltaX < 0 ? 1 : -1);
   };
+  const clearPointerStart = () => { pointerStart.current = null; };
 
   if (!slides.length) return null;
 
   return (
-    <section id="home" aria-label="Featured products" className="relative w-full overflow-hidden bg-[#cfcfcf] px-1.5 py-3 sm:px-2 sm:py-4">
+    <section id="home" aria-label="Featured products" className="hero-slider-shell relative w-full overflow-hidden px-1.5 py-3 sm:px-2 sm:py-4">
       <div
-        className="hero-slider-stage relative h-[clamp(300px,38vw,540px)] w-full touch-pan-y overflow-hidden rounded-2xl bg-[#d6d6d6] [perspective:1200px] max-sm:h-[clamp(280px,88vw,360px)]"
+        ref={stageRef}
+        className="hero-slider-stage relative h-[clamp(300px,38vw,540px)] w-full touch-pan-y overflow-hidden rounded-2xl [perspective:1200px] max-sm:h-[clamp(280px,88vw,360px)]"
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
-        onPointerCancel={() => { pointerStart.current = null; }}
+        onPointerCancel={clearPointerStart}
       >
+        <div className={`hero-water-layer${waterInView ? ' is-active' : ''}`} aria-hidden="true" />
         {slides.map((slide, index) => {
           let offset = (index - i + slides.length) % slides.length;
           if (offset > slides.length / 2) offset -= slides.length;
@@ -70,7 +87,7 @@ export default function HeroSlider({ products = [] }) {
               aria-current={active ? 'true' : undefined}
               aria-hidden={!visible}
               tabIndex={visible ? 0 : -1}
-              className="hero-slider-photo hero-coverflow-card absolute left-1/2 top-1/2 z-0 h-[84%] w-[66%] rounded-xl bg-[#aaa] p-0 shadow-[0_22px_55px_rgba(0,0,0,0.25)] transition-[transform,opacity,box-shadow] duration-300 ease-out max-sm:h-[72%] max-sm:w-[88%]"
+              className="hero-slider-photo hero-coverflow-card absolute left-1/2 top-1/2 z-0 h-[84%] w-[66%] rounded-xl p-0 shadow-[0_22px_55px_rgba(0,0,0,0.25)] transition-[transform,opacity,box-shadow] duration-300 ease-out max-sm:h-[72%] max-sm:w-[88%]"
               style={{
                 '--slide-shift': `${offset * 100}%`,
                 '--slide-shift-mobile': `${offset * 78}%`,
