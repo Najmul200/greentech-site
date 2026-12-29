@@ -1,17 +1,34 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { SLIDES } from '../data/siteData';
 
-export default function HeroSlider() {
+export default function HeroSlider({ products = [] }) {
+  const slides = useMemo(() => [
+    ...SLIDES,
+    ...products.filter((product) => product.showInSlider && product.isVisible).map((product) => ({
+      key: `product-${product.id}`,
+      src: product.img,
+      alt: `${product.name} by A GreenTech Solution`,
+      eyebrow: product.cat.toUpperCase(),
+      title: product.name,
+      description: product.desc,
+      action: 'View product',
+      href: `/products/${product.id}?from=%2F`,
+    })),
+  ], [products]);
   const [i, setI] = useState(0);
   const pointerStart = useRef(null);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const timer = window.setInterval(() => setI((current) => (current + 1) % SLIDES.length), 3800);
-    return () => window.clearInterval(timer);
-  }, []);
+    setI((current) => Math.min(current, Math.max(0, slides.length - 1)));
+  }, [slides.length]);
 
-  const go = (direction) => setI((current) => (current + direction + SLIDES.length) % SLIDES.length);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const timer = window.setInterval(() => setI((current) => (current + 1) % slides.length), 3800);
+    return () => window.clearInterval(timer);
+  }, [slides.length]);
+
+  const go = (direction) => setI((current) => (current + direction + slides.length) % slides.length);
   const handlePointerDown = (event) => {
     if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
     if (event.target instanceof Element && event.target.closest('a, button')) return;
@@ -25,7 +42,7 @@ export default function HeroSlider() {
     if (Math.abs(deltaX) >= 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) go(deltaX < 0 ? 1 : -1);
   };
 
-  if (!SLIDES.length) return null;
+  if (!slides.length) return null;
 
   return (
     <section id="home" aria-label="Featured products" className="relative w-full overflow-hidden bg-[#cfcfcf] px-1.5 py-3 sm:px-2 sm:py-4">
@@ -35,9 +52,9 @@ export default function HeroSlider() {
         onPointerUp={handlePointerUp}
         onPointerCancel={() => { pointerStart.current = null; }}
       >
-        {SLIDES.map((slide, index) => {
-          let offset = (index - i + SLIDES.length) % SLIDES.length;
-          if (offset > SLIDES.length / 2) offset -= SLIDES.length;
+        {slides.map((slide, index) => {
+          let offset = (index - i + slides.length) % slides.length;
+          if (offset > slides.length / 2) offset -= slides.length;
           const active = offset === 0;
           const visible = Math.abs(offset) <= 1;
           const scale = active ? 1 : 0.78;
@@ -45,7 +62,7 @@ export default function HeroSlider() {
 
           return (
             <button
-              key={slide.src}
+              key={slide.key || slide.src}
               type="button"
               onClick={() => setI(index)}
               aria-label={active ? `Current slide: ${slide.title}` : `Show slide: ${slide.title}`}
@@ -76,14 +93,14 @@ export default function HeroSlider() {
         </button>
 
         <div className="pointer-events-none absolute bottom-[5%] left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 sm:gap-2">
-          {SLIDES.map((slide, index) => (
-            <button key={slide.src} type="button" onClick={() => setI(index)} aria-label={`Go to slide ${index + 1}`} aria-current={index === i ? 'true' : undefined} className="pointer-events-auto inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white">
+          {slides.map((slide, index) => (
+            <button key={slide.key || slide.src} type="button" onClick={() => setI(index)} aria-label={`Go to slide ${index + 1}`} aria-current={index === i ? 'true' : undefined} className="pointer-events-auto inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white">
               <span className={`h-2 w-2 rounded-full transition-all duration-500 ${index === i ? 'w-6 bg-white' : 'bg-white/70 hover:bg-white'}`} aria-hidden="true" />
             </button>
           ))}
         </div>
         <p className="absolute bottom-[5%] right-[2%] z-20 text-xs font-semibold tabular-nums text-white drop-shadow sm:text-sm" aria-live="polite">
-          {String(i + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}
+          {String(i + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
         </p>
       </div>
       <ul className="hero-trust-strip" aria-label="GreenTech product and support highlights">

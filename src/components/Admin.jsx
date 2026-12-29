@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { hasSupabaseConfig, supabase } from '../lib/supabase';
+import ProductsAdmin from './ProductsAdmin';
 
 const ADMIN_EMAIL = 'asgreen013@gmail.com';
 
 const sections = [
-  { name: 'Overview', mark: 'OV', active: true },
-  { name: 'Products', mark: 'PR', phase: 'Phase 2' },
+  { name: 'Overview', mark: 'OV', enabled: true },
+  { name: 'Products', mark: 'PR', enabled: true },
   { name: 'Categories', mark: 'CA', phase: 'Phase 3' },
   { name: 'Slider', mark: 'SL', phase: 'Phase 3' },
   { name: 'About Us', mark: 'AU', phase: 'Phase 3' },
@@ -73,7 +74,7 @@ function AdminLogin({ error, busy, onSubmit, configReady }) {
   );
 }
 
-function AdminHome({ email, onSignOut, busy }) {
+function AdminHome({ email, onSignOut, busy, activePage, setActivePage }) {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 lg:flex">
       <aside className="border-b border-slate-200 bg-white lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:border-b-0 lg:border-r">
@@ -85,13 +86,14 @@ function AdminHome({ email, onSignOut, busy }) {
           <button type="button" onClick={onSignOut} disabled={busy} className="min-h-10 shrink-0 rounded-lg border border-slate-200 px-3 text-xs font-bold text-slate-600 hover:bg-slate-50 disabled:opacity-50 lg:hidden">{busy ? 'Signing out…' : 'Sign out'}</button>
         </div>
         <nav aria-label="Admin pages" className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-1 lg:flex-col lg:gap-1 lg:px-3 lg:py-3">
-          {sections.map((section) => (
-            <div key={section.name} className={`flex min-h-10 shrink-0 items-center gap-3 rounded-lg px-3 text-sm ${section.active ? 'bg-emerald-50 font-extrabold text-emerald-800' : 'font-semibold text-slate-500'}`} aria-current={section.active ? 'page' : undefined} title={section.phase ? `Available in ${section.phase}` : section.name}>
-              <span className={`grid h-7 w-7 place-items-center rounded-md text-[9px] font-extrabold ${section.active ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-500'}`} aria-hidden="true">{section.mark}</span>
-              <span>{section.name}</span>
-              {section.phase && <span className="hidden text-[10px] font-bold text-slate-400 sm:inline lg:ml-auto">{section.phase}</span>}
-            </div>
-          ))}
+          {sections.map((section) => {
+            const active = section.name === activePage;
+            const itemClass = `flex min-h-10 shrink-0 items-center gap-3 rounded-lg px-3 text-sm ${active ? 'bg-emerald-50 font-extrabold text-emerald-800' : section.enabled ? 'font-semibold text-slate-700 hover:bg-slate-50' : 'font-semibold text-slate-400'}`;
+            const contents = <><span className={`grid h-7 w-7 place-items-center rounded-md text-[9px] font-extrabold ${active ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-500'}`} aria-hidden="true">{section.mark}</span><span>{section.name}</span>{section.phase && <span className="hidden text-[10px] font-bold text-slate-400 sm:inline lg:ml-auto">{section.phase}</span>}</>;
+            return section.enabled
+              ? <button key={section.name} type="button" onClick={() => setActivePage(section.name)} className={`${itemClass} text-left`} aria-current={active ? 'page' : undefined}>{contents}</button>
+              : <div key={section.name} className={itemClass} title={`Available in ${section.phase}`}>{contents}</div>;
+          })}
         </nav>
         <div className="hidden border-t border-slate-200 p-4 lg:block">
           <p className="truncate text-xs font-bold text-slate-700">{email}</p>
@@ -104,18 +106,18 @@ function AdminHome({ email, onSignOut, busy }) {
           <div className="flex flex-col gap-3 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-emerald-700">Admin workspace</p>
-              <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-950">Overview</h1>
-              <p className="mt-2 text-sm text-slate-600">Your admin login is ready. Content tools will appear as the next phases are added.</p>
+              <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-950">{activePage}</h1>
+              <p className="mt-2 text-sm text-slate-600">{activePage === 'Products' ? 'Manage products that appear on the GreenTech website.' : 'Your admin workspace for the GreenTech website.'}</p>
             </div>
             <span className="inline-flex min-h-9 w-fit items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 text-xs font-extrabold text-emerald-800"><span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />Signed in</span>
           </div>
 
-          <section aria-labelledby="phase-one-title" className="mt-7 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+          {activePage === 'Products' ? <ProductsAdmin /> : <><section aria-labelledby="phase-one-title" className="mt-7 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
               <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-emerald-50 text-lg font-extrabold text-emerald-800" aria-hidden="true">1</div>
               <div className="min-w-0">
                 <h2 id="phase-one-title" className="text-lg font-extrabold text-slate-950">Supabase login connected</h2>
-                <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">This phase sets up the private admin entry point. Products and site content still come from the current website source until their phases are complete.</p>
+                <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">Products now load from Supabase. The remaining site content will move into the dashboard in Phase 3.</p>
                 <div className="mt-5 grid gap-3 sm:grid-cols-2">
                   <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                     <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Signed in as</p>
@@ -123,7 +125,7 @@ function AdminHome({ email, onSignOut, busy }) {
                   </div>
                   <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                     <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Next phase</p>
-                    <p className="mt-1 text-sm font-extrabold text-slate-900">Product management</p>
+                    <p className="mt-1 text-sm font-extrabold text-slate-900">Site content (Phase 3)</p>
                   </div>
                 </div>
               </div>
@@ -139,13 +141,13 @@ function AdminHome({ email, onSignOut, busy }) {
             </div>
             <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {sections.slice(1).map((section) => (
-                <article key={section.name} className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4">
+                <button type="button" key={section.name} disabled={!section.enabled} onClick={() => setActivePage(section.name)} className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:border-emerald-200 hover:bg-emerald-50/30 disabled:cursor-default disabled:hover:border-slate-200 disabled:hover:bg-white">
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-slate-100 text-[10px] font-extrabold text-slate-500" aria-hidden="true">{section.mark}</span>
-                  <div className="min-w-0"><h3 className="text-sm font-extrabold text-slate-900">{section.name}</h3><p className="mt-0.5 text-xs text-slate-500">Coming in {section.phase}</p></div>
-                </article>
+                  <div className="min-w-0"><h3 className="text-sm font-extrabold text-slate-900">{section.name}</h3><p className="mt-0.5 text-xs text-slate-500">{section.enabled ? 'Manage product catalogue' : `Coming in ${section.phase}`}</p></div>
+                </button>
               ))}
             </div>
-          </section>
+          </section></>}
         </div>
       </main>
     </div>
@@ -157,6 +159,7 @@ export default function Admin() {
   const [checkingSession, setCheckingSession] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [activePage, setActivePage] = useState('Overview');
 
   useEffect(() => {
     if (!supabase) {
@@ -210,7 +213,7 @@ export default function Admin() {
   }
 
   if (session?.user?.email?.toLowerCase() === ADMIN_EMAIL) {
-    return <AdminHome email={session.user.email} onSignOut={signOut} busy={busy} />;
+    return <AdminHome email={session.user.email} onSignOut={signOut} busy={busy} activePage={activePage} setActivePage={setActivePage} />;
   }
 
   return <AdminLogin error={error} busy={busy} onSubmit={signIn} configReady={hasSupabaseConfig} />;

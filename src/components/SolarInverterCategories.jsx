@@ -1,23 +1,8 @@
 import ProductCardActions from './ProductCardActions';
-
-const SOLAR_INVERTER_CATEGORIES = [
-  {
-    name: 'Model',
-    category: 'Solar Inverters',
-    image: '/images/Gemini_Generated_Image_dbh6sadbh6sadbh6.jfif',
-    alt: 'Solar inverter model',
-    description: 'Explore the available model and specifications for your solar setup.',
-  },
-  {
-    name: '1 KW',
-    category: 'Solar Inverters',
-    image: '/images/Gemini_Generated_Image_dbh6sadbh6sadbh6 (3).jfif',
-    alt: '1 kilowatt solar inverter',
-    description: 'A 1 kW inverter option for your solar power conversion needs.',
-  },
-];
+import { getProductCards, productCategoryUrl } from '../data/productCardGroups';
 
 export default function SolarInverterCategories() {
+  const inverterCards = getProductCards('Solar Inverters');
   return (
     <section
       id="solar-inverters"
@@ -48,24 +33,24 @@ export default function SolarInverterCategories() {
         </div>
 
         <ul className="category-card-grid category-card-grid--two mt-5">
-          {SOLAR_INVERTER_CATEGORIES.map((item, index) => (
+          {inverterCards.map((item, index) => (
             <li
-              key={item.name}
+              key={item.group}
               style={{ transitionDelay: `${index * 90}ms` }}
               className="reveal"
             >
               <article className="product-category-card group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-[0_8px_24px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-[0_14px_30px_rgba(15,23,42,0.1)]">
-                <a href={`/products?category=${encodeURIComponent(item.category)}`} aria-label={`Browse ${item.name} models`} className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
+                <a href={productCategoryUrl(item.category, item.group)} aria-label={`Browse ${item.group} models`} className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
                   <div className="relative aspect-[16/9] overflow-hidden bg-slate-50">
                     <img src={item.image} alt={item.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
                   </div>
                   <div className="h-16 border-t border-slate-100 px-3 pt-2 text-left">
                     <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-emerald-700">Solar Inverter Series</p>
-                    <h3 className="mt-1 line-clamp-1 text-base font-extrabold leading-tight text-slate-950">{item.name}</h3>
+                    <h3 className="mt-1 line-clamp-1 text-base font-extrabold leading-tight text-slate-950">{item.group}</h3>
                   </div>
                 </a>
                 <div className="mt-auto px-3 pb-3">
-                  <ProductCardActions viewHref={`/products?category=${encodeURIComponent(item.category)}`} productName={item.name} category={item.category} />
+                  <ProductCardActions viewHref={productCategoryUrl(item.category, item.group)} productName={item.group} category={item.category} />
                 </div>
               </article>
             </li>

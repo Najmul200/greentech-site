@@ -11,7 +11,7 @@ export default function ProductCardActions({ viewHref, productName, category }) 
         href={viewHref}
         className="inline-flex min-h-9 w-[46%] items-center justify-center rounded-full border-2 border-emerald-700 px-2 text-xs font-extrabold text-emerald-800 transition-colors hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
       >
-        View series
+        View details
       </a>
       <a
         href={whatsappUrl}

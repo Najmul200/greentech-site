@@ -1,23 +1,8 @@
 import ProductCardActions from './ProductCardActions';
-
-const MOTOR_CONTROLLER_CATEGORIES = [
-  {
-    name: 'Easy Bike Motor Controller',
-    category: 'Motor Controllers',
-    image: '/images/Gemini_Generated_Image_dbh6sadbh6sadbh6 (1).jfif',
-    alt: 'Easy bike motor controller',
-    description: 'Smooth, efficient motor control designed for easy bike performance.',
-  },
-  {
-    name: 'Misuk Motor Controller',
-    category: 'Motor Controllers',
-    image: '/images/Gemini_Generated_Image_dbh6sadbh6sadbh6 (3).jfif',
-    alt: 'Misuk motor controller',
-    description: 'Reliable motor control with stable output and dependable operation.',
-  },
-];
+import { getProductCards, productCategoryUrl } from '../data/productCardGroups';
 
 export default function MotorControllerCategories() {
+  const controllerCards = getProductCards('Motor Controllers');
   return (
     <section
       id="motor-controllers"
@@ -47,24 +32,24 @@ export default function MotorControllerCategories() {
         </div>
 
         <ul className="category-card-grid category-card-grid--two mt-5">
-          {MOTOR_CONTROLLER_CATEGORIES.map((item, index) => (
+          {controllerCards.map((item, index) => (
             <li
-              key={item.name}
+              key={item.group}
               style={{ transitionDelay: `${index * 100}ms` }}
               className="reveal"
             >
               <article className="product-category-card group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-[0_8px_24px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-[0_14px_30px_rgba(15,23,42,0.1)]">
-                <a href={`/products?category=${encodeURIComponent(item.category)}`} aria-label={`Browse ${item.name} models`} className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-emerald-700">
+                <a href={productCategoryUrl(item.category, item.group)} aria-label={`Browse ${item.group} models`} className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-emerald-700">
                   <div className="relative aspect-[16/9] overflow-hidden bg-slate-50">
                     <img src={item.image} alt={item.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
                   </div>
                   <div className="h-16 border-t border-slate-100 px-3 pt-2 text-left">
                     <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-emerald-700">Controller Series</p>
-                    <h3 className="mt-1 line-clamp-1 text-base font-extrabold leading-tight text-slate-950">{item.name}</h3>
+                    <h3 className="mt-1 line-clamp-1 text-base font-extrabold leading-tight text-slate-950">{item.group}</h3>
                   </div>
                 </a>
                 <div className="mt-auto px-3 pb-3">
-                  <ProductCardActions viewHref={`/products?category=${encodeURIComponent(item.category)}`} productName={item.name} category={item.category} />
+                  <ProductCardActions viewHref={productCategoryUrl(item.category, item.group)} productName={item.group} category={item.category} />
                 </div>
               </article>
             </li>

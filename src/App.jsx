@@ -16,17 +16,72 @@ import Footer from './components/Footer';
 import { CATEGORIES } from './data/siteData';
 import AboutUs from "./components/AboutUs";
 import Admin from './components/Admin';
+import { explainProductError, fetchProductById, fetchProducts } from './lib/products';
 
 const readLocation = () => `${window.location.pathname}${window.location.search}${window.location.hash}`;
 
 export default function App() {
   const [currentLocation, setCurrentLocation] = useState(readLocation);
+  const [products, setProducts] = useState([]);
+  const [productsLoading, setProductsLoading] = useState(false);
+  const [productsError, setProductsError] = useState('');
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [selectedProductLoading, setSelectedProductLoading] = useState(false);
+  const [selectedProductError, setSelectedProductError] = useState('');
   const route = new URL(currentLocation, window.location.origin);
   const path = route.pathname.replace(/\/+$/, '') || '/';
   const queryCategory = route.searchParams.get('category');
+  const requestedGroup = route.searchParams.get('group') || '';
   const requestedCategory = CATEGORIES.includes(queryCategory) ? queryCategory : 'All';
   const isProductsPage = path === '/products';
   const productDetailsMatch = path.match(/^\/products\/(\d+)$/);
+
+  useEffect(() => {
+    if (path !== '/' && !isProductsPage) return undefined;
+    let active = true;
+    const category = isProductsPage && requestedCategory !== 'All' ? requestedCategory : undefined;
+    const cardGroup = category ? requestedGroup : undefined;
+    setProductsLoading(true);
+    setProductsError('');
+    fetchProducts({ category, cardGroup }).then((rows) => {
+      if (active) setProducts(rows);
+    }).catch((error) => {
+      if (active) setProductsError(explainProductError(error));
+    }).finally(() => {
+      if (active) setProductsLoading(false);
+    });
+    return () => { active = false; };
+  }, [path, requestedCategory, requestedGroup]);
+
+  useEffect(() => {
+    if (!productDetailsMatch) {
+      setSelectedProduct(null);
+      setSelectedProductLoading(false);
+      setSelectedProductError('');
+      return undefined;
+    }
+
+    let active = true;
+    const listedProduct = products.find((item) => String(item.id) === productDetailsMatch[1]);
+    if (listedProduct) {
+      setSelectedProduct(listedProduct);
+      setSelectedProductLoading(false);
+      setSelectedProductError('');
+      return () => { active = false; };
+    }
+
+    setSelectedProduct(null);
+    setSelectedProductLoading(true);
+    setSelectedProductError('');
+    fetchProductById(productDetailsMatch[1]).then((product) => {
+      if (active) setSelectedProduct(product);
+    }).catch((error) => {
+      if (active) setSelectedProductError(explainProductError(error));
+    }).finally(() => {
+      if (active) setSelectedProductLoading(false);
+    });
+    return () => { active = false; };
+  }, [path]);
 
   const navigate = (destination, { replace = false } = {}) => {
     const nextUrl = new URL(destination, window.location.origin);
@@ -84,7 +139,7 @@ export default function App() {
 
     document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
     return () => observer.disconnect();
-  }, [currentLocation]);
+  }, [currentLocation, products, selectedProduct]);
 
   if (path === '/admin') return <Admin />;
 
@@ -95,7 +150,7 @@ export default function App() {
       <main className="flex-1">
         {path === '/' && (
           <>
-            <HeroSlider />
+            <HeroSlider products={products} />
             <ChargerCategories />
             <BatteryCategories />
             <MotorControllerCategories />
@@ -115,11 +170,11 @@ export default function App() {
                 <SolarInverterCategories />
               </>
             ) : (
-              <ProductCenter selectedCategory={requestedCategory} />
+              <ProductCenter selectedCategory={requestedCategory} selectedGroup={requestedGroup} products={products} loading={productsLoading} error={productsError} />
             )}
           </>
         )}
-        {productDetailsMatch && <ProductDetails key={productDetailsMatch[1]} productId={productDetailsMatch[1]} />}
+        {productDetailsMatch && <ProductDetails key={productDetailsMatch[1]} productId={productDetailsMatch[1]} product={selectedProduct} loading={selectedProductLoading} error={selectedProductError} />}
       {path === '/about' && <AboutUs />}
         {path === '/contact' && <Contact />}
       </main>

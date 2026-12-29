@@ -1,9 +1,11 @@
 import ProductCardActions from './ProductCardActions';
+import { productCategoryUrl } from '../data/productCardGroups';
 
 const CHARGER_CATEGORIES = [
   {
     name: 'Dry Battery Charger',
     category: 'Dry Battery Chargers',
+    group: 'Dry Battery Charger',
     image: '/images/Gemini_Generated_Image_dbh6sadbh6sadbh6 (2).jfif',
     alt: 'Battery charger product',
     description: 'Reliable smart charging for dry battery applications.',
@@ -11,6 +13,7 @@ const CHARGER_CATEGORIES = [
   {
     name: 'Fast Battery Charger',
     category: 'Chargers',
+    group: 'Fast Battery Charger',
     image: '/images/Gemini_Generated_Image_dbh6sadbh6sadbh6.jfif',
     alt: 'Blue fast battery charger',
     description: 'High-performance charging solutions for everyday and industrial use.',
@@ -18,6 +21,7 @@ const CHARGER_CATEGORIES = [
   {
     name: 'Lithium Battery Charger',
     category: 'Lithium Chargers',
+    group: 'Lithium Battery Charger',
     image: '/images/Gemini_Generated_Image_dbh6sadbh6sadbh6 (3).jfif',
     alt: 'Lithium charging product category',
     description: 'Purpose-built chargers designed for lithium battery systems.',
@@ -56,7 +60,7 @@ export default function ChargerCategories() {
           {CHARGER_CATEGORIES.map((item, index) => (
             <li key={item.name} style={{ transitionDelay: `${index * 90}ms` }} className="reveal">
               <article className="product-category-card group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-[0_8px_24px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-[0_14px_30px_rgba(15,23,42,0.1)]">
-                <a href={`/products?category=${encodeURIComponent(item.category)}`} aria-label={`Browse ${item.name} models`} className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-emerald-700">
+                <a href={productCategoryUrl(item.category, item.group)} aria-label={`Browse ${item.name} models`} className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-emerald-700">
                   <div className="relative aspect-[16/9] overflow-hidden bg-slate-50">
                     <img
                       src={item.image}
@@ -71,7 +75,7 @@ export default function ChargerCategories() {
                   </div>
                 </a>
                 <div className="mt-auto px-3 pb-3">
-                  <ProductCardActions viewHref={`/products?category=${encodeURIComponent(item.category)}`} productName={item.name} category={item.category} />
+                  <ProductCardActions viewHref={productCategoryUrl(item.category, item.group)} productName={item.name} category={item.category} />
                 </div>
               </article>
             </li>
