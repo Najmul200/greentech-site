@@ -1,8 +1,10 @@
 import ProductCardActions from './ProductCardActions';
 import { getProductCards, productCategoryUrl } from '../data/productCardGroups';
+import { useSiteContent } from '../data/SiteContentContext';
 
 export default function LithiumAccessories() {
-  const accessoryCards = getProductCards('Lithium Accessories');
+  const { pageCards } = useSiteContent();
+  const accessoryCards = getProductCards('Lithium Accessories', pageCards);
   return (
     <section
       id="lithium-accessories"

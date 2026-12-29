@@ -6,12 +6,12 @@ import { supabase } from '../lib/supabase';
 import { fetchCategories } from '../lib/siteContent';
 
 const BUCKET = 'product-images';
-const emptyProduct = (sortOrder) => ({
-  name: '', category: 'Chargers', description: '', imagePath: '', imageFile: null,
-  specifications: [], sortOrder, isVisible: true, showInSlider: false, cardGroup: PRODUCT_CARD_GROUPS.Chargers[0],
+const emptyProduct = (sortOrder, selectedCard, unassignedOnly) => ({
+  name: '', category: selectedCard?.category || (unassignedOnly ? 'Digital Display Chargers' : 'Chargers'), description: '', imagePath: '', imageFile: null,
+  specifications: [], sortOrder, isVisible: true, showInSlider: false, cardGroup: selectedCard?.name || (unassignedOnly ? '' : PRODUCT_CARD_GROUPS.Chargers[0]), pageCardId: selectedCard?.id || '',
 });
 
-function ProductForm({ initialProduct, categoryOptions, onClose, onSave, busy, error }) {
+function ProductForm({ initialProduct, categoryOptions, selectedCard, onClose, onSave, busy, error }) {
   const [form, setForm] = useState(() => ({ ...initialProduct, specifications: initialProduct.specifications.map((row) => ({ ...row })) }));
   const [preview, setPreview] = useState(initialProduct.imageUrl || initialProduct.imagePath || '');
 
@@ -41,11 +41,11 @@ function ProductForm({ initialProduct, categoryOptions, onClose, onSave, busy, e
         <form className="min-h-0 flex-1 overflow-y-auto" onSubmit={(event) => { event.preventDefault(); onSave(form); }}>
           <div className="grid gap-5 p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_250px]">
             <div className="space-y-4">
-              <div className="grid gap-4 sm:grid-cols-2">
+              {selectedCard ? <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-900">Fixed page card: {selectedCard.section} / {selectedCard.name}</div> : <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block text-sm font-bold text-slate-800">Product name<input required maxLength={160} value={form.name} onChange={(event) => update('name', event.target.value)} className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 px-3 font-normal outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" /></label>
-                <label className="block text-sm font-bold text-slate-800">Category<select required value={form.category} onChange={(event) => { const category = event.target.value; setForm((current) => ({ ...current, category, cardGroup: PRODUCT_CARD_GROUPS[category]?.[0] || '' })); }} className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 font-normal outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100">{categoryOptions.map((category) => <option key={category} value={category}>{category}</option>)}</select></label>
-              </div>
-              <label className="block text-sm font-bold text-slate-800">Card inside this category<select value={form.cardGroup} onChange={(event) => update('cardGroup', event.target.value)} className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 font-normal outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"><option value="">No specific card — show in all {form.category} products</option>{(PRODUCT_CARD_GROUPS[form.category] || []).map((group) => <option key={group} value={group}>{group}</option>)}</select><span className="mt-1 block text-xs font-normal leading-5 text-slate-500">Choose which homepage card should contain this product. The product appears in that card’s product list.</span></label>
+                <label className="block text-sm font-bold text-slate-800">Category<select required value={form.category} onChange={(event) => { const category = event.target.value; setForm((current) => ({ ...current, category, cardGroup: PRODUCT_CARD_GROUPS[category]?.[0] || '', pageCardId: '' })); }} className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 font-normal outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100">{categoryOptions.map((category) => <option key={category} value={category}>{category}</option>)}</select></label>
+              </div>}
+              {!selectedCard && <label className="block text-sm font-bold text-slate-800">Card inside this category<select value={form.cardGroup} onChange={(event) => setForm((current) => ({ ...current, cardGroup: event.target.value, pageCardId: '' }))} className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 font-normal outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100">{!PRODUCT_CARD_GROUPS[form.category]?.length && <option value="">No homepage card</option>}{(PRODUCT_CARD_GROUPS[form.category] || []).map((group) => <option key={group} value={group}>{group}</option>)}</select><span className="mt-1 block text-xs font-normal leading-5 text-slate-500">{PRODUCT_CARD_GROUPS[form.category]?.length ? 'Choose which fixed homepage card contains this product.' : 'This category has no fixed homepage card.'}</span></label>}
               <label className="block text-sm font-bold text-slate-800">Description<textarea rows="10" value={form.description} onChange={(event) => update('description', event.target.value)} placeholder="Write the full product details here. You can include long descriptions and separate paragraphs." className="mt-2 min-h-64 w-full resize-y rounded-lg border border-slate-300 px-3 py-3 font-normal leading-6 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" /><span className="mt-1 block text-xs font-normal text-slate-500">Long descriptions are supported. Use a new line to start another paragraph.</span></label>
               <fieldset>
                 <div className="flex items-center justify-between gap-3"><legend className="text-sm font-bold text-slate-800">Specifications</legend><button type="button" onClick={() => update('specifications', [...form.specifications, { group: '', label: '', value: '' }])} className="min-h-9 rounded-lg border border-emerald-200 px-3 text-xs font-extrabold text-emerald-800 hover:bg-emerald-50">+ Add row</button></div>
@@ -85,7 +85,7 @@ function ProductForm({ initialProduct, categoryOptions, onClose, onSave, busy, e
   );
 }
 
-export default function ProductsAdmin() {
+export default function ProductsAdmin({ selectedCard = null, unassignedOnly = false }) {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [pageError, setPageError] = useState('');
@@ -121,12 +121,15 @@ export default function ProductsAdmin() {
   useEffect(() => { loadProducts(); loadCategories(); }, []);
 
   const categories = useMemo(() => [...new Set([...categoryOptions, ...products.map((product) => product.cat)])].sort((a, b) => a.localeCompare(b)), [categoryOptions, products]);
-  const filteredProducts = products.filter((product) => `${product.name} ${product.cat}`.toLowerCase().includes(search.trim().toLowerCase()));
-  const visibleCount = products.filter((product) => product.isVisible).length;
+  const scopedProducts = selectedCard
+    ? products.filter((product) => product.pageCardId === selectedCard.id || (!product.pageCardId && product.cat === selectedCard.category && product.cardGroup === selectedCard.name))
+    : unassignedOnly ? products.filter((product) => !product.pageCardId) : products;
+  const filteredProducts = scopedProducts.filter((product) => `${product.name} ${product.cat}`.toLowerCase().includes(search.trim().toLowerCase()));
+  const visibleCount = scopedProducts.filter((product) => product.isVisible).length;
 
   const startNew = () => {
     setFormError('');
-    setEditing({ ...emptyProduct(products.reduce((maximum, product) => Math.max(maximum, product.sortOrder), 0) + 10), id: null, imageUrl: '' });
+    setEditing({ ...emptyProduct(products.reduce((maximum, product) => Math.max(maximum, product.sortOrder), 0) + 10, selectedCard, unassignedOnly), id: null, imageUrl: '' });
   };
 
   const startEdit = (product) => {
@@ -135,6 +138,7 @@ export default function ProductsAdmin() {
   };
 
   const saveProduct = async (form) => {
+    if (selectedCard) form = { ...form, category: selectedCard.category, cardGroup: selectedCard.name, pageCardId: selectedCard.id };
     setSaving(true);
     setFormError('');
     let uploadedPath = '';
@@ -204,8 +208,11 @@ export default function ProductsAdmin() {
   };
 
   const moveProduct = async (product, direction) => {
-    const index = products.findIndex((item) => item.id === product.id);
-    const neighbor = products[index + direction];
+    const cardProducts = selectedCard
+      ? products.filter((item) => item.pageCardId === selectedCard.id || (!item.pageCardId && item.cat === selectedCard.category && item.cardGroup === selectedCard.name))
+      : unassignedOnly ? products.filter((item) => !item.pageCardId) : products;
+    const index = cardProducts.findIndex((item) => item.id === product.id);
+    const neighbor = cardProducts[index + direction];
     if (!neighbor) return;
     setRowBusy(product.id);
     setPageError('');
@@ -217,12 +224,7 @@ export default function ProductsAdmin() {
     if (first.error || second.error) setPageError(explainProductError(first.error || second.error));
     else {
       invalidateProductsCache();
-      setProducts((current) => {
-        const next = [...current];
-        next[index] = { ...neighbor, sortOrder: product.sortOrder };
-        next[index + direction] = { ...product, sortOrder: neighbor.sortOrder };
-        return next;
-      });
+      setProducts((current) => current.map((item) => item.id === product.id ? { ...item, sortOrder: neighbor.sortOrder } : item.id === neighbor.id ? { ...item, sortOrder: product.sortOrder } : item));
       setNotice('Product order updated.');
     }
     setRowBusy(null);
@@ -231,7 +233,7 @@ export default function ProductsAdmin() {
   return (
     <section className="mt-7">
       <div className="flex flex-col gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
-        <div><p className="text-xs font-extrabold uppercase tracking-[0.18em] text-emerald-700">Product catalogue</p><h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-950">Products</h2><p className="mt-1 text-sm text-slate-600">Add product details, update images, and control what visitors can see.</p></div>
+        <div><p className="text-xs font-extrabold uppercase tracking-[0.18em] text-emerald-700">Product catalogue</p><h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-950">{selectedCard ? selectedCard.name : unassignedOnly ? 'Unassigned products' : 'Products'}</h2><p className="mt-1 text-sm text-slate-600">{selectedCard ? `Products inside ${selectedCard.section} / ${selectedCard.name}.` : unassignedOnly ? 'These existing products do not currently point to a fixed page card.' : 'Add product details, update images, and control what visitors can see.'}</p></div>
         <button type="button" onClick={startNew} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-emerald-700 px-4 text-sm font-extrabold text-white shadow-sm hover:bg-emerald-800"><span aria-hidden="true">+</span> Add product</button>
       </div>
 
@@ -269,7 +271,7 @@ export default function ProductsAdmin() {
         )}
       </div>
 
-      {editing && <ProductForm initialProduct={editing} categoryOptions={categories} onClose={() => setEditing(null)} onSave={saveProduct} busy={saving} error={formError} />}
+      {editing && <ProductForm initialProduct={editing} categoryOptions={categories} selectedCard={selectedCard} onClose={() => setEditing(null)} onSave={saveProduct} busy={saving} error={formError} />}
     </section>
   );
 }

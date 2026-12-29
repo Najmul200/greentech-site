@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import {
-  DEFAULT_SITE_CONTENT, explainSiteError, fetchCategories, saveAbout, saveSettings, uploadSiteImage,
+  DEFAULT_SITE_CONTENT, explainSiteError, explainSiteUploadError, fetchCategories, saveAbout, saveSettings, uploadSiteImage,
 } from '../lib/siteContent';
 
 const inputClass = 'mt-1 min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-normal outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100';
@@ -102,11 +102,43 @@ function SliderAdmin() {
   const [notice, setNotice] = useState('');
   const save = async (event) => {
     event.preventDefault(); setBusy(true); setError(''); setNotice('');
-    const row = { ...editing, title: editing.title.trim(), image_path: editing.image_path.trim(), legacy_key: editing.legacy_key || null };
-    const query = editing.id ? supabase.from('site_slides').update(row).eq('id', editing.id) : supabase.from('site_slides').insert(row);
-    const { error: saveError } = await query;
-    if (saveError) setError(explainSiteError(saveError)); else { setNotice('Slider saved.'); setEditing(null); await reload(); }
-    setBusy(false);
+    try {
+      if (!editing.image_path?.trim()) throw new Error('Choose a slide image first.');
+      if (!editing.id) {
+        const position = Number(editing.position) || rows.length + 1;
+        const orderedRows = [...rows].sort((a, b) => a.sort_order - b.sort_order || a.id - b.id);
+        const newRow = {
+          ...emptySlide(),
+          image_path: editing.image_path.trim(),
+          alt: 'A GreenTech Solution featured image',
+          eyebrow: 'A GREENTECH SOLUTION',
+          title: 'A GreenTech Solution',
+          action: 'Explore products',
+          href: '/products',
+          sort_order: position * 10,
+        };
+        const { data, error: insertError } = await supabase.from('site_slides').insert(newRow).select('id').single();
+        if (insertError) throw insertError;
+        const nextRows = [...orderedRows];
+        nextRows.splice(Math.min(Math.max(position - 1, 0), nextRows.length), 0, { ...newRow, id: data.id });
+        const orderResults = await Promise.all(nextRows.map((item, index) =>
+          supabase.from('site_slides').update({ sort_order: (index + 1) * 10 }).eq('id', item.id)
+        ));
+        const orderError = orderResults.find((result) => result.error)?.error;
+        if (orderError) throw orderError;
+      } else {
+        const row = { ...editing, title: editing.title.trim(), image_path: editing.image_path.trim(), legacy_key: editing.legacy_key || null };
+        const { error: updateError } = await supabase.from('site_slides').update(row).eq('id', editing.id);
+        if (updateError) throw updateError;
+      }
+      setNotice(editing.id ? 'Slider saved.' : 'Image added to the slider.');
+      setEditing(null);
+      await reload();
+    } catch (saveError) {
+      setError(explainSiteError(saveError));
+    } finally {
+      setBusy(false);
+    }
   };
   const remove = async (row) => {
     if (!window.confirm(`Delete slider “${row.title}”?`)) return;
@@ -118,11 +150,11 @@ function SliderAdmin() {
   const upload = async (file) => {
     setBusy(true); setError('');
     try { const imagePath = await uploadSiteImage(file, 'slides'); setEditing((current) => ({ ...current, image_path: imagePath })); }
-    catch (uploadError) { setError(explainSiteError(uploadError)); }
+    catch (uploadError) { setError(explainSiteUploadError(uploadError)); }
     finally { setBusy(false); }
   };
-  return <section className="mt-7"><header className="flex flex-col gap-3 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between"><div><h2 className="text-2xl font-extrabold">Homepage slider</h2><p className="mt-1 text-sm text-slate-600">Edit slide images, text, order, and visibility.</p></div><button type="button" onClick={() => setEditing({ ...emptySlide(), sort_order: (rows.length + 1) * 10 })} className={buttonClass}>Add slide</button></header><Notice error={error} notice={notice} />{loading ? <p className="mt-5 text-sm text-slate-500" role="status">Loading slides…</p> : <div className="mt-5 space-y-3">{rows.map((row) => <article key={row.id} className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3 sm:flex-row sm:items-center"><img src={row.image_path} alt="" className="h-20 w-full rounded-lg bg-slate-50 object-cover sm:w-32" /><div className="min-w-0 flex-1"><p className="font-bold">{row.title}</p><p className="truncate text-xs text-slate-500">Order {row.sort_order} · {row.is_visible ? 'Visible' : 'Hidden'}</p></div><div className="flex gap-2"><button type="button" onClick={() => setEditing({ ...row })} className="rounded border border-emerald-200 px-3 py-2 text-xs font-bold text-emerald-800">Edit</button><button type="button" disabled={busy} onClick={() => remove(row)} className="rounded border border-red-200 px-3 py-2 text-xs font-bold text-red-700">Delete</button></div></article>)}</div>}
-    {editing && <div className="fixed inset-0 z-[160] grid place-items-center bg-slate-950/60 p-3"><form onSubmit={save} className="max-h-[92vh] w-full max-w-2xl space-y-3 overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl"><div className="flex items-center justify-between"><h3 className="text-xl font-extrabold">{editing.id ? 'Edit slide' : 'Add slide'}</h3><button type="button" onClick={() => setEditing(null)} className="text-2xl text-slate-500" aria-label="Close">&times;</button></div><label className="block text-sm font-bold">Image path<input required value={editing.image_path} onChange={(event) => setEditing({ ...editing, image_path: event.target.value })} className={inputClass} /></label><label className="block text-sm font-bold">Upload image<input type="file" accept="image/*" onChange={(event) => event.target.files?.[0] && upload(event.target.files[0])} className={inputClass} /></label>{editing.image_path && <img src={editing.image_path} alt="Slide preview" className="h-36 w-full rounded-lg bg-slate-50 object-contain" />}<div className="grid gap-3 sm:grid-cols-2">{[['eyebrow','Eyebrow'],['title','Heading'],['action','Button text'],['href','Button link'],['details_href','Details link'],['sort_order','Order']].map(([key,label]) => <label key={key} className="block text-sm font-bold">{label}<input required={key==='title'} type={key==='sort_order'?'number':'text'} value={editing[key] ?? ''} onChange={(event) => setEditing({ ...editing, [key]: key==='sort_order'?Number(event.target.value):event.target.value })} className={inputClass} /></label>)}</div><label className="block text-sm font-bold">Alt text<input value={editing.alt} onChange={(event) => setEditing({ ...editing, alt: event.target.value })} className={inputClass} /></label><label className="block text-sm font-bold">Description<textarea rows="3" value={editing.description} onChange={(event) => setEditing({ ...editing, description: event.target.value })} className={inputClass} /></label><label className="flex items-center gap-2 text-sm font-bold"><input type="checkbox" checked={editing.is_visible} onChange={(event) => setEditing({ ...editing, is_visible: event.target.checked })} />Show on website</label>{error && <p className="text-sm text-red-700" role="alert">{error}</p>}<div className="flex justify-end gap-2"><button type="button" onClick={() => setEditing(null)} className="rounded-lg border px-4 py-2 text-sm font-bold">Cancel</button><button disabled={busy} className={buttonClass}>{busy?'Saving…':'Save slide'}</button></div></form></div>}
+  return <section className="mt-7"><header className="flex flex-col gap-3 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between"><div><h2 className="text-2xl font-extrabold">Homepage slider</h2><p className="mt-1 text-sm text-slate-600">Add an image and choose its position. Use Edit for existing slide text.</p></div><button type="button" onClick={() => setEditing({ ...emptySlide(), position: rows.length + 1 })} className={buttonClass}>Add slide</button></header><Notice error={error} notice={notice} />{loading ? <p className="mt-5 text-sm text-slate-500" role="status">Loading slides…</p> : <div className="mt-5 space-y-3">{rows.map((row) => <article key={row.id} className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3 sm:flex-row sm:items-center"><img src={row.image_path} alt="" className="h-20 w-full rounded-lg bg-slate-50 object-cover sm:w-32" /><div className="min-w-0 flex-1"><p className="font-bold">{row.title}</p><p className="truncate text-xs text-slate-500">Position {rows.indexOf(row) + 1} · {row.is_visible ? 'Visible' : 'Hidden'}</p></div><div className="flex gap-2"><button type="button" onClick={() => setEditing({ ...row })} className="rounded border border-emerald-200 px-3 py-2 text-xs font-bold text-emerald-800">Edit</button><button type="button" disabled={busy} onClick={() => remove(row)} className="rounded border border-red-200 px-3 py-2 text-xs font-bold text-red-700">Delete</button></div></article>)}</div>}
+    {editing && <div className="fixed inset-0 z-[160] grid place-items-center bg-slate-950/60 p-3"><form onSubmit={save} className="max-h-[92vh] w-full max-w-2xl space-y-3 overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl"><div className="flex items-center justify-between"><h3 className="text-xl font-extrabold">{editing.id ? 'Edit slide' : 'Add slide'}</h3><button type="button" onClick={() => setEditing(null)} className="text-2xl text-slate-500" aria-label="Close">&times;</button></div>{!editing.id ? <><label className="block text-sm font-bold">Choose image<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={(event) => { const file = event.target.files?.[0]; if (file) upload(file); event.target.value = ''; }} className={inputClass} /></label>{editing.image_path && <img src={editing.image_path} alt="Slide preview" onError={() => setError('Image uploaded, but its preview cannot be opened. In Supabase Storage, make sure the site-content bucket is set to Public, then choose the image again.')} className="h-44 w-full rounded-lg bg-slate-50 object-contain" />}<label className="block text-sm font-bold">Show at position<select value={editing.position} onChange={(event) => setEditing({ ...editing, position: Number(event.target.value) })} className={inputClass}>{Array.from({ length: rows.length + 1 }, (_, index) => index + 1).map((position) => <option key={position} value={position}>{position}</option>)}</select></label><p className="text-xs leading-5 text-slate-500">There are currently {rows.length} slides. You can add as many images as you want; position {rows.length + 1} is simply the next available spot. The image gets a default heading that you can edit later.</p></> : <><label className="block text-sm font-bold">Image path<input required value={editing.image_path} onChange={(event) => setEditing({ ...editing, image_path: event.target.value })} className={inputClass} /></label><label className="block text-sm font-bold">Upload image<input type="file" accept="image/*" onChange={(event) => event.target.files?.[0] && upload(event.target.files[0])} className={inputClass} /></label>{editing.image_path && <img src={editing.image_path} alt="Slide preview" className="h-36 w-full rounded-lg bg-slate-50 object-contain" />}<div className="grid gap-3 sm:grid-cols-2">{[['eyebrow','Eyebrow'],['title','Heading'],['action','Button text'],['href','Button link'],['details_href','Details link'],['sort_order','Order']].map(([key,label]) => <label key={key} className="block text-sm font-bold">{label}<input required={key==='title'} type={key==='sort_order'?'number':'text'} value={editing[key] ?? ''} onChange={(event) => setEditing({ ...editing, [key]: key==='sort_order'?Number(event.target.value):event.target.value })} className={inputClass} /></label>)}</div><label className="block text-sm font-bold">Alt text<input value={editing.alt} onChange={(event) => setEditing({ ...editing, alt: event.target.value })} className={inputClass} /></label><label className="block text-sm font-bold">Description<textarea rows="3" value={editing.description} onChange={(event) => setEditing({ ...editing, description: event.target.value })} className={inputClass} /></label><label className="flex items-center gap-2 text-sm font-bold"><input type="checkbox" checked={editing.is_visible} onChange={(event) => setEditing({ ...editing, is_visible: event.target.checked })} />Show on website</label></>}{error && <p className="text-sm text-red-700" role="alert">{error}</p>}<div className="flex justify-end gap-2"><button type="button" onClick={() => setEditing(null)} className="rounded-lg border px-4 py-2 text-sm font-bold">Cancel</button><button disabled={busy || (!editing.id && (!editing.image_path || Boolean(error)))} className={buttonClass}>{busy?'Saving…':editing.id?'Save changes':'Add to slider'}</button></div></form></div>}
   </section>;
 }
 

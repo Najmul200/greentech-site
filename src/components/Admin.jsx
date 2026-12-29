@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react';
 import { hasSupabaseConfig, supabase } from '../lib/supabase';
 import ProductsAdmin from './ProductsAdmin';
 import SiteContentAdmin from './SiteContentAdmin';
+import PageCardsAdmin from './PageCardsAdmin';
 
 const ADMIN_EMAIL = 'asgreen013@gmail.com';
 
 const sections = [
   { name: 'Overview', mark: 'OV', enabled: true },
+  { name: 'Page Cards', mark: 'PC', enabled: true },
   { name: 'Products', mark: 'PR', enabled: true },
   { name: 'Categories', mark: 'CA', enabled: true },
   { name: 'Slider', mark: 'SL', enabled: true },
@@ -113,7 +115,7 @@ function AdminHome({ email, onSignOut, busy, activePage, setActivePage }) {
             <span className="inline-flex min-h-9 w-fit items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 text-xs font-extrabold text-emerald-800"><span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />Signed in</span>
           </div>
 
-          {activePage === 'Products' ? <ProductsAdmin /> : activePage === 'Overview' ? <SiteContentAdmin page="Overview" /> : <SiteContentAdmin page={activePage} />}
+          {activePage === 'Products' ? <ProductsAdmin /> : activePage === 'Page Cards' ? <PageCardsAdmin /> : activePage === 'Overview' ? <SiteContentAdmin page="Overview" /> : <SiteContentAdmin page={activePage} />}
         </div>
       </main>
     </div>

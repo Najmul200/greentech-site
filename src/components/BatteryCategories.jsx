@@ -1,8 +1,10 @@
 import ProductCardActions from './ProductCardActions';
 import { getProductCards, productCategoryUrl } from '../data/productCardGroups';
+import { useSiteContent } from '../data/SiteContentContext';
 
 export default function BatteryCategories() {
-  const batteryCards = getProductCards('Batteries');
+  const { pageCards } = useSiteContent();
+  const batteryCards = getProductCards('Batteries', pageCards);
   return (
     <section
       id="batteries"

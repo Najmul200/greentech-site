@@ -41,6 +41,11 @@ alter table public.products
 alter table public.products
   add column if not exists card_group text;
 
+-- On a rerun after a partial migration, an older page-card trigger may still
+-- exist. Drop it before the seed INSERT below: PostgreSQL runs BEFORE INSERT
+-- triggers even for rows that later hit ON CONFLICT DO NOTHING.
+drop trigger if exists products_enforce_fixed_page_card on public.products;
+
 create index if not exists products_public_order_idx
   on public.products (is_visible, sort_order, id);
 
@@ -196,6 +201,141 @@ create table if not exists public.site_categories (
   updated_at timestamptz not null default now()
 );
 create index if not exists site_categories_public_order_idx on public.site_categories (is_visible, sort_order, name);
+
+-- Homepage/Product Center page cards are a fixed catalogue. Only image_path is
+-- granted for updates; there are no client insert/delete grants or policies.
+create table if not exists public.site_page_cards (
+  id text primary key,
+  section text not null,
+  category text not null,
+  name text not null,
+  image_path text not null,
+  alt text not null default '',
+  sort_order integer not null,
+  constraint site_page_cards_category_name_unique unique (category, name)
+);
+
+alter table public.products
+  add column if not exists page_card_id text references public.site_page_cards(id);
+
+alter table public.site_page_cards enable row level security;
+revoke all on public.site_page_cards from public, anon, authenticated;
+grant select on public.site_page_cards to anon, authenticated;
+grant update (image_path) on public.site_page_cards to authenticated;
+drop policy if exists "Page cards are public" on public.site_page_cards;
+create policy "Page cards are public" on public.site_page_cards for select to anon, authenticated using (true);
+drop policy if exists "Only GreenTech admin can change page card images" on public.site_page_cards;
+create policy "Only GreenTech admin can change page card images" on public.site_page_cards for update to authenticated using ((select public.is_greentech_admin())) with check ((select public.is_greentech_admin()));
+
+create or replace function public.protect_site_page_card_identity()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if row(new.id, new.section, new.category, new.name, new.alt, new.sort_order)
+     is distinct from row(old.id, old.section, old.category, old.name, old.alt, old.sort_order) then
+    raise exception 'Page card identity and order are fixed; only its image can change';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists site_page_cards_protect_identity on public.site_page_cards;
+create trigger site_page_cards_protect_identity
+  before update on public.site_page_cards
+  for each row execute function public.protect_site_page_card_identity();
+
+insert into public.site_page_cards (id, section, category, name, image_path, alt, sort_order)
+values
+  ('dry-battery-charger', 'Chargers', 'Dry Battery Chargers', 'Dry Battery Charger', '/images/Gemini_Generated_Image_dbh6sadbh6sadbh6 (2).jfif', 'Battery charger product', 10),
+  ('fast-battery-charger', 'Chargers', 'Chargers', 'Fast Battery Charger', '/images/Gemini_Generated_Image_dbh6sadbh6sadbh6.jfif', 'Blue fast battery charger', 20),
+  ('lithium-battery-charger', 'Chargers', 'Lithium Chargers', 'Lithium Battery Charger', '/images/Gemini_Generated_Image_dbh6sadbh6sadbh6 (3).jfif', 'Lithium charging product category', 30),
+  ('scooty-battery', 'Batteries', 'Batteries', 'Scooty Battery', '/images/Gemini_Generated_Image_dbh6sadbh6sadbh6 (1).jfif', 'Scooty battery', 40),
+  ('easy-bike-battery', 'Batteries', 'Batteries', 'Easy Bike Battery', '/images/Gemini_Generated_Image_ys9844ys9844ys98.jfif', 'Easy bike battery', 50),
+  ('misuk-battery', 'Batteries', 'Batteries', 'Misuk Battery', '/images/Gemini_Generated_Image_sizvaasizvaasizv.jfif', 'Misuk battery', 60),
+  ('ips-battery', 'Batteries', 'Batteries', 'IPS Battery', '/images/Gemini_Generated_Image_o7metvo7metvo7me.jfif', 'IPS battery', 70),
+  ('easy-bike-motor-controller', 'Motor Controllers', 'Motor Controllers', 'Easy Bike Motor Controller', '/images/Gemini_Generated_Image_dbh6sadbh6sadbh6 (1).jfif', 'Easy bike motor controller', 80),
+  ('misuk-motor-controller', 'Motor Controllers', 'Motor Controllers', 'Misuk Motor Controller', '/images/Gemini_Generated_Image_dbh6sadbh6sadbh6 (3).jfif', 'Misuk motor controller', 90),
+  ('cell', 'Lithium Accessories', 'Lithium Accessories', 'Cell', '/images/Gemini_Generated_Image_dbh6sadbh6sadbh6 (1).jfif', 'Lithium battery cell accessory', 100),
+  ('bms', 'Lithium Accessories', 'Lithium Accessories', 'BMS', '/images/Gemini_Generated_Image_ys9844ys9844ys98.jfif', 'Battery management system accessory', 110),
+  ('anderson', 'Lithium Accessories', 'Lithium Accessories', 'Anderson', '/images/Gemini_Generated_Image_sizvaasizvaasizv.jfif', 'Anderson connector accessory', 120),
+  ('jk-display', 'Lithium Accessories', 'Lithium Accessories', 'JK Display', '/images/Gemini_Generated_Image_o7metvo7metvo7me.jfif', 'JK battery display accessory', 130),
+  ('solar-model', 'Solar Inverters', 'Solar Inverters', 'Model', '/images/Gemini_Generated_Image_dbh6sadbh6sadbh6.jfif', 'Solar inverter model', 140),
+  ('solar-1kw', 'Solar Inverters', 'Solar Inverters', '1 KW', '/images/Gemini_Generated_Image_dbh6sadbh6sadbh6 (3).jfif', '1 kilowatt solar inverter', 150)
+on conflict (id) do nothing;
+
+create table if not exists public.site_page_card_migrations (
+  id text primary key check (id = 'initial-product-card-assignment')
+);
+alter table public.site_page_card_migrations enable row level security;
+
+-- A previous partial run may already have installed this trigger. Remove it
+-- while applying the one-time assignments, then recreate the corrected guard
+-- below. Unassigned products must remain editable during migration.
+drop trigger if exists products_enforce_fixed_page_card on public.products;
+
+do $$
+begin
+  if not exists (select 1 from public.site_page_card_migrations where id = 'initial-product-card-assignment') then
+    update public.products p set page_card_id = mapped.card_id, card_group = c.name
+    from (values
+      (1, 'dry-battery-charger'), (2, 'dry-battery-charger'),
+      (3, 'fast-battery-charger'), (4, 'fast-battery-charger'), (5, 'fast-battery-charger'),
+      (8, 'lithium-battery-charger'), (9, 'lithium-battery-charger'),
+      (13, 'scooty-battery'), (14, 'easy-bike-battery'), (15, 'misuk-battery'), (16, 'ips-battery'),
+      (17, 'easy-bike-motor-controller'), (18, 'misuk-motor-controller'),
+      (19, 'cell'), (20, 'bms'), (21, 'anderson'), (22, 'jk-display'),
+      (23, 'solar-model'), (24, 'solar-1kw')
+    ) as mapped(product_id, card_id)
+    join public.site_page_cards c on c.id = mapped.card_id
+    where p.id = mapped.product_id and p.page_card_id is null;
+
+    update public.products p set page_card_id = c.id
+    from public.site_page_cards c
+    where p.page_card_id is null and p.category = c.category and p.card_group = c.name;
+
+    insert into public.site_page_card_migrations (id) values ('initial-product-card-assignment') on conflict (id) do nothing;
+  end if;
+end;
+$$;
+
+create or replace function public.enforce_fixed_product_card()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+declare
+  fixed_category text;
+  fixed_name text;
+begin
+  if new.page_card_id is null and nullif(trim(coalesce(new.card_group, '')), '') is not null then
+    select c.id into new.page_card_id
+    from public.site_page_cards c
+    where c.category = new.category and c.name = trim(new.card_group)
+    limit 1;
+    if not found then
+      raise exception 'The selected fixed page card does not match this product category';
+    end if;
+  end if;
+
+  if new.page_card_id is not null then
+    select c.category, c.name into fixed_category, fixed_name
+    from public.site_page_cards c where c.id = new.page_card_id;
+    if not found then raise exception 'The selected page card does not exist'; end if;
+    if new.category <> fixed_category then raise exception 'Product category must match its fixed page card'; end if;
+    new.card_group := fixed_name;
+  else
+    -- NULL page_card_id means intentionally unassigned. Keep that valid for
+    -- existing products and allow their other fields to be edited safely.
+    new.card_group := null;
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists products_enforce_fixed_page_card on public.products;
+create trigger products_enforce_fixed_page_card
+  before insert or update of category, card_group, page_card_id on public.products
+  for each row execute function public.enforce_fixed_product_card();
 
 alter table public.site_settings enable row level security;
 alter table public.site_slides enable row level security;

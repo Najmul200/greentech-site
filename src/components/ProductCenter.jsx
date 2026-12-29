@@ -1,4 +1,5 @@
 import ProductCardActions from './ProductCardActions';
+import { PAGE_CARDS } from '../data/productCardGroups';
 
 const CATEGORY_HEADINGS = {
   Batteries: 'BATTERY MODELS',
@@ -8,7 +9,8 @@ const CATEGORY_HEADINGS = {
 };
 
 export default function ProductCenter({ selectedCategory, selectedGroup = '', products, loading, error }) {
-  const visibleProducts = products.filter((product) => product.cat === selectedCategory && (!selectedGroup || !product.cardGroup || product.cardGroup === selectedGroup));
+  const selectedCardId = PAGE_CARDS.find((card) => card.category === selectedCategory && card.name === selectedGroup)?.id;
+  const visibleProducts = products.filter((product) => product.cat === selectedCategory && (!selectedGroup || (selectedCardId ? product.pageCardId === selectedCardId : product.cardGroup === selectedGroup)));
   const returnTo = `${window.location.pathname}${window.location.search}${window.location.hash}`;
   const cardColumns = visibleProducts.length === 2 ? 'two' : visibleProducts.length === 3 ? 'three' : 'four';
 

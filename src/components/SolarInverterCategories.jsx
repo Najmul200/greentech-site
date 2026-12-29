@@ -1,8 +1,10 @@
 import ProductCardActions from './ProductCardActions';
 import { getProductCards, productCategoryUrl } from '../data/productCardGroups';
+import { useSiteContent } from '../data/SiteContentContext';
 
 export default function SolarInverterCategories() {
-  const inverterCards = getProductCards('Solar Inverters');
+  const { pageCards } = useSiteContent();
+  const inverterCards = getProductCards('Solar Inverters', pageCards);
   return (
     <section
       id="solar-inverters"

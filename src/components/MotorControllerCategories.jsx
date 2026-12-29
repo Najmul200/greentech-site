@@ -1,8 +1,10 @@
 import ProductCardActions from './ProductCardActions';
 import { getProductCards, productCategoryUrl } from '../data/productCardGroups';
+import { useSiteContent } from '../data/SiteContentContext';
 
 export default function MotorControllerCategories() {
-  const controllerCards = getProductCards('Motor Controllers');
+  const { pageCards } = useSiteContent();
+  const controllerCards = getProductCards('Motor Controllers', pageCards);
   return (
     <section
       id="motor-controllers"

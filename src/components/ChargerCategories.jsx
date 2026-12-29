@@ -1,5 +1,6 @@
 import ProductCardActions from './ProductCardActions';
 import { productCategoryUrl } from '../data/productCardGroups';
+import { useSiteContent } from '../data/SiteContentContext';
 
 const CHARGER_CATEGORIES = [
   {
@@ -29,6 +30,8 @@ const CHARGER_CATEGORIES = [
 ];
 
 export default function ChargerCategories() {
+  const { pageCards } = useSiteContent();
+  const cards = CHARGER_CATEGORIES.map((item) => ({ ...item, image: pageCards.find((card) => card.category === item.category && card.name === item.group)?.image_path || item.image }));
   return (
     <section
       id="chargers"
@@ -57,7 +60,7 @@ export default function ChargerCategories() {
         </div>
 
         <ul className="category-card-grid category-card-grid--three mt-5">
-          {CHARGER_CATEGORIES.map((item, index) => (
+          {cards.map((item, index) => (
             <li key={item.name} style={{ transitionDelay: `${index * 90}ms` }} className="reveal">
               <article className="product-category-card group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-[0_8px_24px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-[0_14px_30px_rgba(15,23,42,0.1)]">
                 <a href={productCategoryUrl(item.category, item.group)} aria-label={`Browse ${item.name} models`} className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-emerald-700">

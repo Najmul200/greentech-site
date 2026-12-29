@@ -1,16 +1,17 @@
 import { supabase } from './supabase';
+import { PAGE_CARDS } from '../data/productCardGroups';
 
 const PRODUCT_IMAGE_BUCKET = 'product-images';
 const SIGNED_URL_SECONDS = 60 * 60 * 24;
 const PRODUCT_CACHE_MS = 30_000;
-const PRODUCT_COLUMNS = 'id, name, category, card_group, description, image_path, specifications, sort_order, is_visible, show_in_slider';
+const PRODUCT_COLUMNS = 'id, name, category, card_group, page_card_id, description, image_path, specifications, sort_order, is_visible, show_in_slider';
 const productCache = new Map();
 
 export const isStoredProductImage = (path = '') => path.startsWith('products/');
 
 export function explainProductError(error) {
   const message = error?.message || 'Something went wrong while working with products.';
-  if (/card_group|show_in_slider|schema cache|column .* does not exist|could not find the .* column/i.test(message)) {
+  if (/card_group|page_card_id|show_in_slider|schema cache|column .* does not exist|could not find the .* column/i.test(message)) {
     return 'Supabase is missing the latest product fields. Run the current supabase.sql in Supabase SQL Editor, then refresh this page.';
   }
   if (/bucket not found|product-images/i.test(message) && /bucket|not found|does not exist/i.test(message)) {
@@ -29,6 +30,7 @@ function mapProduct(row, imageResult) {
     name: row.name,
     cat: row.category,
     cardGroup: row.card_group || '',
+    pageCardId: row.page_card_id || '',
     img: privateImage ? imageResult?.signedUrl || null : row.image_path,
     imagePath: row.image_path,
     imageError: privateImage && !imageResult?.signedUrl
@@ -67,10 +69,11 @@ async function mapProductsWithImages(rows) {
   return rows.map((row) => mapProduct(row, imageResults.get(row.image_path)));
 }
 
-export async function fetchProducts({ category, cardGroup, cache = true } = {}) {
+export async function fetchProducts({ category, cardGroup, pageCardId, cache = true } = {}) {
   if (!supabase) throw new Error('Supabase is not configured. Check the project URL and publishable key in .env.');
 
-  const cacheKey = category ? `category:${category}` : 'all-products';
+  const fixedCardId = pageCardId || PAGE_CARDS.find((card) => card.category === category && card.name === cardGroup)?.id;
+  const cacheKey = category ? `category:${category}:card:${fixedCardId || '*'}` : 'all-products';
   if (cache) {
     const cached = productCache.get(cacheKey);
     if (cached && Date.now() - cached.createdAt < PRODUCT_CACHE_MS) return cached.promise;
@@ -80,8 +83,8 @@ export async function fetchProducts({ category, cardGroup, cache = true } = {}) 
   const promise = (async () => {
     let query = supabase.from('products').select(PRODUCT_COLUMNS).order('sort_order').order('id');
     if (category) query = query.eq('category', category);
-    // Fetch the full category here. ProductCenter includes products assigned to
-    // this card plus category-wide products with no card_group.
+    if (fixedCardId) query = query.eq('page_card_id', fixedCardId);
+    // Fixed-card routes only fetch products assigned to that immutable card ID.
     const { data, error } = await query;
     if (error) throw error;
     return mapProductsWithImages(data || []);
@@ -122,6 +125,7 @@ export function toProductRow(product) {
     name: product.name.trim(),
     category: product.category.trim(),
     card_group: product.cardGroup || null,
+    page_card_id: product.pageCardId || null,
     description: product.description.trim(),
     image_path: product.imagePath,
     specifications: product.specifications

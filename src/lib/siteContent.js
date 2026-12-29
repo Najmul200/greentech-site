@@ -1,6 +1,6 @@
 import { supabase } from './supabase';
 import { ABOUT, CATEGORIES, SITE, SLIDES } from '../data/siteData';
-import { PRODUCT_CARD_GROUPS } from '../data/productCardGroups';
+import { PAGE_CARDS, PRODUCT_CARD_GROUPS } from '../data/productCardGroups';
 
 export const DEFAULT_SITE_CONTENT = {
   settings: { ...SITE, logo: '/images/logo-clean.png' },
@@ -23,24 +23,37 @@ export const DEFAULT_SITE_CONTENT = {
     ],
   },
   categories: CATEGORIES.filter((category) => category !== 'All').map((name, index) => ({ name, sort_order: index * 10, is_visible: true, is_locked: Object.hasOwn(PRODUCT_CARD_GROUPS, name) })),
+  pageCards: PAGE_CARDS.map((card, index) => ({ ...card, image_path: card.image, sort_order: (index + 1) * 10 })),
 };
 
 export function explainSiteError(error) {
   const message = error?.message || 'Unable to load or save site content.';
+  if (/bucket not found|site-content/i.test(message) && /bucket|not found|does not exist/i.test(message)) {
+    return 'The site-content image bucket is missing. In Supabase, open Storage, choose New bucket, name it site-content, and turn on Public bucket. Then add an INSERT policy for authenticated users where auth.jwt() ->> \'email\' = \'asgreen013@gmail.com\'.';
+  }
   if (/does not exist|schema cache|relation .* not found/i.test(message)) return 'The Phase 3 tables are missing. Run the updated supabase.sql in Supabase SQL Editor, then refresh.';
   if (/row-level security|permission denied|not authorized|42501/i.test(message)) return 'Supabase blocked this action. Sign in with the GreenTech admin account and check the Phase 3 policies.';
   return message;
 }
 
+export function explainSiteUploadError(error) {
+  const message = error?.message || '';
+  if (/row-level security|permission denied|not authorized|42501/i.test(message)) {
+    return "Supabase Storage blocked this image upload. In Storage > site-content > Policies, add an INSERT policy for authenticated users with this check: bucket_id = 'site-content' AND (select public.is_greentech_admin()). Then sign out and back in.";
+  }
+  return explainSiteError(error);
+}
+
 export async function fetchSiteContent() {
   if (!supabase) throw new Error('Supabase is not configured. Check the project URL and publishable key in .env.');
-  const [settingsResult, slidesResult, aboutResult, categoriesResult] = await Promise.all([
+  const [settingsResult, slidesResult, aboutResult, categoriesResult, cardsResult] = await Promise.all([
     supabase.from('site_settings').select('*').eq('id', 'main').maybeSingle(),
     supabase.from('site_slides').select('*').eq('is_visible', true).order('sort_order').order('id'),
     supabase.from('site_about').select('*').eq('id', 'main').maybeSingle(),
     supabase.from('site_categories').select('*').eq('is_visible', true).order('sort_order').order('name'),
+    supabase.from('site_page_cards').select('*').order('sort_order').order('id'),
   ]);
-  const failure = [settingsResult, slidesResult, aboutResult, categoriesResult].find((result) => result.error);
+  const failure = [settingsResult, slidesResult, aboutResult, categoriesResult, cardsResult].find((result) => result.error);
   if (failure) throw failure.error;
   const settings = settingsResult.data || DEFAULT_SITE_CONTENT.settings;
   const aboutRow = aboutResult.data;
@@ -61,6 +74,7 @@ export async function fetchSiteContent() {
     slides: (slidesResult.data || []).map((row) => ({ ...row, src: row.image_path, href: row.href || '/', detailsHref: row.details_href || '' })),
     about: aboutRow ? { heading: aboutRow.heading, paragraphs: aboutRow.paragraphs || [], stats: aboutRow.stats || [], photos: aboutRow.photos || [] } : DEFAULT_SITE_CONTENT.about,
     categories: categoriesResult.data?.length ? categoriesResult.data : DEFAULT_SITE_CONTENT.categories,
+    pageCards: cardsResult.data?.length ? cardsResult.data : DEFAULT_SITE_CONTENT.pageCards,
   };
 }
 
