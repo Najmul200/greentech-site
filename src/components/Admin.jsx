@@ -80,7 +80,7 @@ function AdminLogin({ error, busy, onSubmit, configReady }) {
 function AdminHome({ email, onSignOut, busy, activePage, setActivePage }) {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 lg:flex">
-      <aside className="border-b border-slate-200 bg-white lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:border-b-0 lg:border-r">
+      <aside className="sticky top-0 z-40 border-b border-slate-200 bg-white lg:sticky lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:block lg:px-5 lg:py-6">
           <a href="/" className="flex min-w-0 items-center gap-3 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700">
             <img src="/images/logo-clean.png" alt="" className="h-10 w-auto rounded bg-white object-contain" />
@@ -88,13 +88,13 @@ function AdminHome({ email, onSignOut, busy, activePage, setActivePage }) {
           </a>
           <button type="button" onClick={onSignOut} disabled={busy} className="min-h-10 shrink-0 rounded-lg border border-slate-200 px-3 text-xs font-bold text-slate-600 hover:bg-slate-50 disabled:opacity-50 lg:hidden">{busy ? 'Signing out…' : 'Sign out'}</button>
         </div>
-        <nav aria-label="Admin pages" className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-1 lg:flex-col lg:gap-1 lg:px-3 lg:py-3">
+        <nav aria-label="Admin pages" className="admin-mobile-nav flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-1 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-3 lg:py-3">
           {sections.map((section) => {
             const active = section.name === activePage;
-            const itemClass = `flex min-h-10 shrink-0 items-center gap-3 rounded-lg px-3 text-sm ${active ? 'bg-emerald-50 font-extrabold text-emerald-800' : section.enabled ? 'font-semibold text-slate-700 hover:bg-slate-50' : 'font-semibold text-slate-400'}`;
+            const itemClass = `flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-xl px-3 text-xs sm:gap-3 sm:text-sm lg:w-full ${active ? 'bg-emerald-50 font-extrabold text-emerald-800' : section.enabled ? 'font-semibold text-slate-700 hover:bg-slate-50' : 'font-semibold text-slate-400'}`;
             const contents = <><span className={`grid h-7 w-7 place-items-center rounded-md text-[9px] font-extrabold ${active ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-500'}`} aria-hidden="true">{section.mark}</span><span>{section.name}</span>{section.phase && <span className="hidden text-[10px] font-bold text-slate-400 sm:inline lg:ml-auto">{section.phase}</span>}</>;
             return section.enabled
-              ? <button key={section.name} type="button" onClick={() => setActivePage(section.name)} className={`${itemClass} text-left`} aria-current={active ? 'page' : undefined}>{contents}</button>
+              ? <button key={section.name} type="button" onClick={() => setActivePage(section.name)} className={`${itemClass} text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700`} aria-current={active ? 'page' : undefined}>{contents}</button>
               : <div key={section.name} className={itemClass} title={`Available in ${section.phase}`}>{contents}</div>;
           })}
         </nav>

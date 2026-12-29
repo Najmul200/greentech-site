@@ -252,7 +252,35 @@ export default function ProductsAdmin({ selectedCard = null, unassignedOnly = fa
 
       <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white">
         {loading ? <p className="p-6 text-sm font-semibold text-slate-600" role="status">Loading products…</p> : filteredProducts.length === 0 ? <p className="p-6 text-sm text-slate-600">{products.length ? 'No products match your search.' : 'No products found. Run the Phase 2 SQL in Supabase to load the existing catalogue.'}</p> : (
-          <div className="overflow-x-auto">
+          <>
+          <div className="grid gap-3 p-3 sm:grid-cols-2 lg:hidden">
+            {filteredProducts.map((product, index) => (
+              <article key={product.id} className="min-w-0 rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+                <div className="flex min-w-0 items-center gap-3">
+                  <img src={product.img} alt="" className="h-16 w-20 shrink-0 rounded-lg border border-slate-200 bg-slate-50 object-contain p-1" />
+                  <div className="min-w-0 flex-1">
+                    <h3 className="break-words text-sm font-extrabold leading-5 text-slate-900">{product.name}</h3>
+                    <p className="mt-1 break-words text-xs text-slate-500">{product.cat}</p>
+                    <span className={`mt-2 inline-flex rounded-full px-2.5 py-1 text-[10px] font-extrabold ${product.isVisible ? 'bg-emerald-50 text-emerald-800' : 'bg-slate-100 text-slate-600'}`}>{product.isVisible ? 'Visible' : 'Hidden'}</span>
+                  </div>
+                </div>
+                {product.cardGroup && <p className="mt-2 truncate text-xs text-slate-500">Card: {product.cardGroup}</p>}
+                <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3">
+                  <span className="text-xs font-semibold text-slate-500">Order</span>
+                  <div className="flex gap-2">
+                    <button type="button" disabled={index === 0 || rowBusy === product.id} onClick={() => moveProduct(product, -1)} className="grid h-10 w-10 place-items-center rounded-lg border border-slate-200 text-base font-bold disabled:opacity-40" aria-label={`Move ${product.name} up`}>&uarr;</button>
+                    <button type="button" disabled={index === filteredProducts.length - 1 || rowBusy === product.id} onClick={() => moveProduct(product, 1)} className="grid h-10 w-10 place-items-center rounded-lg border border-slate-200 text-base font-bold disabled:opacity-40" aria-label={`Move ${product.name} down`}>&darr;</button>
+                  </div>
+                </div>
+                <div className="mt-3 grid grid-cols-3 gap-2">
+                  <button type="button" disabled={rowBusy === product.id} onClick={() => setVisibility(product)} className="min-h-10 rounded-lg border border-slate-300 px-2 text-xs font-bold text-slate-700 disabled:opacity-50">{product.isVisible ? 'Hide' : 'Show'}</button>
+                  <button type="button" onClick={() => startEdit(product)} className="min-h-10 rounded-lg border border-emerald-200 px-2 text-xs font-bold text-emerald-800">Edit</button>
+                  <button type="button" disabled={rowBusy === product.id} onClick={() => deleteProduct(product)} className="min-h-10 rounded-lg border border-red-200 px-2 text-xs font-bold text-red-700 disabled:opacity-50">Delete</button>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="hidden overflow-x-auto lg:block">
             <table className="w-full min-w-[790px] border-collapse text-left text-sm">
               <thead className="bg-slate-50 text-[11px] font-extrabold uppercase tracking-wide text-slate-500"><tr><th className="px-4 py-3">Product</th><th className="px-4 py-3">Category</th><th className="px-4 py-3">Status</th><th className="px-4 py-3">Order</th><th className="px-4 py-3 text-right">Actions</th></tr></thead>
               <tbody className="divide-y divide-slate-100">
@@ -268,6 +296,7 @@ export default function ProductsAdmin({ selectedCard = null, unassignedOnly = fa
               </tbody>
             </table>
           </div>
+          </>
         )}
       </div>
 
