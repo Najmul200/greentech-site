@@ -1,0 +1,187 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/src/components/LithiumAccessories.jsx");import __vite__cjsImport0_react_jsxDevRuntime from "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=f602e832"; const jsxDEV = __vite__cjsImport0_react_jsxDevRuntime["jsxDEV"];
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope;
+let prevRefreshReg;
+let prevRefreshSig;
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+  prevRefreshReg = window.$RefreshReg$;
+  prevRefreshSig = window.$RefreshSig$;
+  window.$RefreshReg$ = RefreshRuntime.getRefreshReg("E:/c drive/Downloads/greentech-site-main/src/components/LithiumAccessories.jsx");
+  window.$RefreshSig$ = RefreshRuntime.createSignatureFunctionForTransform;
+}
+var _s = $RefreshSig$();
+import ProductSeriesCard from "/src/components/ProductSeriesCard.jsx";
+import { getProductCards, productCategoryUrl } from "/src/data/productCardGroups.js";
+import { useSiteContent } from "/src/data/SiteContentContext.jsx";
+export default function LithiumAccessories() {
+  _s();
+  const { pageCards } = useSiteContent();
+  const accessoryCards = getProductCards("Lithium Accessories", pageCards);
+  return /* @__PURE__ */ jsxDEV(
+    "section",
+    {
+      id: "lithium-accessories",
+      "aria-labelledby": "lithium-accessories-title",
+      className: "lithium-section-bg overflow-hidden py-10 sm:py-14 lg:py-16",
+      children: /* @__PURE__ */ jsxDEV("div", { className: "section-shell wide-section-shell reveal", children: [
+        /* @__PURE__ */ jsxDEV("div", { className: "flex flex-col items-start justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-end", children: [
+          /* @__PURE__ */ jsxDEV("div", { className: "flex items-center gap-4", children: [
+            /* @__PURE__ */ jsxDEV("span", { className: "grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-700", "aria-hidden": "true", children: /* @__PURE__ */ jsxDEV("svg", { viewBox: "0 0 24 24", className: "h-9 w-9", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round", children: [
+              /* @__PURE__ */ jsxDEV("path", { d: "M8 3v4M16 3v4" }, void 0, false, {
+                fileName: "E:/c drive/Downloads/greentech-site-main/src/components/LithiumAccessories.jsx",
+                lineNumber: 38,
+                columnNumber: 17
+              }, this),
+              /* @__PURE__ */ jsxDEV("path", { d: "M5.5 7h13v3a6.5 6.5 0 0 1-6.5 6.5A6.5 6.5 0 0 1 5.5 10V7Z", fill: "currentColor", fillOpacity: ".16" }, void 0, false, {
+                fileName: "E:/c drive/Downloads/greentech-site-main/src/components/LithiumAccessories.jsx",
+                lineNumber: 39,
+                columnNumber: 17
+              }, this),
+              /* @__PURE__ */ jsxDEV("path", { d: "M12 16.5v2a3.5 3.5 0 0 1-3.5 3.5H7" }, void 0, false, {
+                fileName: "E:/c drive/Downloads/greentech-site-main/src/components/LithiumAccessories.jsx",
+                lineNumber: 40,
+                columnNumber: 17
+              }, this)
+            ] }, void 0, true, {
+              fileName: "E:/c drive/Downloads/greentech-site-main/src/components/LithiumAccessories.jsx",
+              lineNumber: 37,
+              columnNumber: 15
+            }, this) }, void 0, false, {
+              fileName: "E:/c drive/Downloads/greentech-site-main/src/components/LithiumAccessories.jsx",
+              lineNumber: 36,
+              columnNumber: 13
+            }, this),
+            /* @__PURE__ */ jsxDEV("div", { children: [
+              /* @__PURE__ */ jsxDEV("p", { className: "section-eyebrow mb-1", children: "Lithium battery components" }, void 0, false, {
+                fileName: "E:/c drive/Downloads/greentech-site-main/src/components/LithiumAccessories.jsx",
+                lineNumber: 44,
+                columnNumber: 15
+              }, this),
+              /* @__PURE__ */ jsxDEV("h2", { id: "lithium-accessories-title", className: "section-heading text-[32px] sm:text-[38px]", children: "Lithium Accessories" }, void 0, false, {
+                fileName: "E:/c drive/Downloads/greentech-site-main/src/components/LithiumAccessories.jsx",
+                lineNumber: 45,
+                columnNumber: 15
+              }, this)
+            ] }, void 0, true, {
+              fileName: "E:/c drive/Downloads/greentech-site-main/src/components/LithiumAccessories.jsx",
+              lineNumber: 43,
+              columnNumber: 13
+            }, this)
+          ] }, void 0, true, {
+            fileName: "E:/c drive/Downloads/greentech-site-main/src/components/LithiumAccessories.jsx",
+            lineNumber: 35,
+            columnNumber: 11
+          }, this),
+          /* @__PURE__ */ jsxDEV(
+            "a",
+            {
+              href: "/contact",
+              className: "mb-1 hidden min-h-11 items-center gap-2 rounded-full border-2 border-emerald-600 px-5 text-sm font-extrabold text-emerald-800 transition-colors hover:bg-emerald-50 sm:inline-flex",
+              children: [
+                "Ask about accessories ",
+                /* @__PURE__ */ jsxDEV("span", { "aria-hidden": "true", children: "→" }, void 0, false, {
+                  fileName: "E:/c drive/Downloads/greentech-site-main/src/components/LithiumAccessories.jsx",
+                  lineNumber: 52,
+                  columnNumber: 35
+                }, this)
+              ]
+            },
+            void 0,
+            true,
+            {
+              fileName: "E:/c drive/Downloads/greentech-site-main/src/components/LithiumAccessories.jsx",
+              lineNumber: 48,
+              columnNumber: 11
+            },
+            this
+          )
+        ] }, void 0, true, {
+          fileName: "E:/c drive/Downloads/greentech-site-main/src/components/LithiumAccessories.jsx",
+          lineNumber: 34,
+          columnNumber: 9
+        }, this),
+        /* @__PURE__ */ jsxDEV("ul", { className: "category-card-grid category-card-grid--four mt-6 lg:mt-8", children: accessoryCards.map(
+          (item, index) => /* @__PURE__ */ jsxDEV("li", { className: "reveal h-full", style: { transitionDelay: `${index * 90}ms` }, children: /* @__PURE__ */ jsxDEV(ProductSeriesCard, { name: item.group, category: item.category, categoryLabel: "Lithium component", image: item.image, alt: item.alt, href: productCategoryUrl(item.category, item.group) }, void 0, false, {
+            fileName: "E:/c drive/Downloads/greentech-site-main/src/components/LithiumAccessories.jsx",
+            lineNumber: 59,
+            columnNumber: 15
+          }, this) }, item.group, false, {
+            fileName: "E:/c drive/Downloads/greentech-site-main/src/components/LithiumAccessories.jsx",
+            lineNumber: 58,
+            columnNumber: 11
+          }, this)
+        ) }, void 0, false, {
+          fileName: "E:/c drive/Downloads/greentech-site-main/src/components/LithiumAccessories.jsx",
+          lineNumber: 56,
+          columnNumber: 9
+        }, this),
+        /* @__PURE__ */ jsxDEV("div", { className: "mt-6 text-center sm:hidden", children: /* @__PURE__ */ jsxDEV(
+          "a",
+          {
+            href: "/contact",
+            className: "inline-flex w-full justify-center rounded-lg bg-emerald-700 px-7 py-4 text-sm font-extrabold text-white shadow-lg shadow-emerald-900/10 transition duration-300 hover:-translate-y-0.5 hover:bg-emerald-800",
+            children: [
+              "Ask about accessories ",
+              /* @__PURE__ */ jsxDEV("span", { className: "ml-2", "aria-hidden": "true", children: "→" }, void 0, false, {
+                fileName: "E:/c drive/Downloads/greentech-site-main/src/components/LithiumAccessories.jsx",
+                lineNumber: 69,
+                columnNumber: 35
+              }, this)
+            ]
+          },
+          void 0,
+          true,
+          {
+            fileName: "E:/c drive/Downloads/greentech-site-main/src/components/LithiumAccessories.jsx",
+            lineNumber: 65,
+            columnNumber: 11
+          },
+          this
+        ) }, void 0, false, {
+          fileName: "E:/c drive/Downloads/greentech-site-main/src/components/LithiumAccessories.jsx",
+          lineNumber: 64,
+          columnNumber: 9
+        }, this)
+      ] }, void 0, true, {
+        fileName: "E:/c drive/Downloads/greentech-site-main/src/components/LithiumAccessories.jsx",
+        lineNumber: 33,
+        columnNumber: 7
+      }, this)
+    },
+    void 0,
+    false,
+    {
+      fileName: "E:/c drive/Downloads/greentech-site-main/src/components/LithiumAccessories.jsx",
+      lineNumber: 28,
+      columnNumber: 5
+    },
+    this
+  );
+}
+_s(LithiumAccessories, "9gWbTVDvUXXGoouEztKquPFsBYg=", false, function() {
+  return [useSiteContent];
+});
+_c = LithiumAccessories;
+var _c;
+$RefreshReg$(_c, "LithiumAccessories");
+if (import.meta.hot && !inWebWorker) {
+  window.$RefreshReg$ = prevRefreshReg;
+  window.$RefreshSig$ = prevRefreshSig;
+}
+if (import.meta.hot && !inWebWorker) {
+  RefreshRuntime.__hmr_import(import.meta.url).then((currentExports) => {
+    RefreshRuntime.registerExportsForReactRefresh("E:/c drive/Downloads/greentech-site-main/src/components/LithiumAccessories.jsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("E:/c drive/Downloads/greentech-site-main/src/components/LithiumAccessories.jsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+
+//# sourceMappingURL=data:application/json;base64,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QUFBQTtBQUFBO0FBQUEsVUFKeEU7QUFBQTtBQUFBO0FBQUE7QUFBQTtBQUFBO0FBQUE7QUFBQTtBQUFBLFFBS0EsS0FORjtBQUFBO0FBQUE7QUFBQTtBQUFBLGVBT0E7QUFBQSxXQXRDRjtBQUFBO0FBQUE7QUFBQTtBQUFBLGFBdUNBO0FBQUE7QUFBQSxJQTVDRjtBQUFBO0FBQUE7QUFBQTtBQUFBO0FBQUE7QUFBQTtBQUFBO0FBQUEsRUE2Q0E7QUFFSjtBQUFDUCxHQW5EdUJELG9CQUFrQjtBQUFBLFVBQ2xCRCxjQUFjO0FBQUE7QUFBQSxLQURkQztBQUFrQixJQUFBWTtBQUFBLGFBQUFBLElBQUEiLCJuYW1lcyI6WyJQcm9kdWN0U2VyaWVzQ2FyZCIsImdldFByb2R1Y3RDYXJkcyIsInByb2R1Y3RDYXRlZ29yeVVybCIsInVzZVNpdGVDb250ZW50IiwiTGl0aGl1bUFjY2Vzc29yaWVzIiwiX3MiLCJwYWdlQ2FyZHMiLCJhY2Nlc3NvcnlDYXJkcyIsIm1hcCIsIml0ZW0iLCJpbmRleCIsInRyYW5zaXRpb25EZWxheSIsImdyb3VwIiwiY2F0ZWdvcnkiLCJpbWFnZSIsImFsdCIsIl9jIl0sImlnbm9yZUxpc3QiOltdLCJzb3VyY2VzIjpbIkxpdGhpdW1BY2Nlc3Nvcmllcy5qc3giXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IFByb2R1Y3RTZXJpZXNDYXJkIGZyb20gJy4vUHJvZHVjdFNlcmllc0NhcmQnO1xuaW1wb3J0IHsgZ2V0UHJvZHVjdENhcmRzLCBwcm9kdWN0Q2F0ZWdvcnlVcmwgfSBmcm9tICcuLi9kYXRhL3Byb2R1Y3RDYXJkR3JvdXBzJztcbmltcG9ydCB7IHVzZVNpdGVDb250ZW50IH0gZnJvbSAnLi4vZGF0YS9TaXRlQ29udGVudENvbnRleHQnO1xuXG5leHBvcnQgZGVmYXVsdCBmdW5jdGlvbiBMaXRoaXVtQWNjZXNzb3JpZXMoKSB7XG4gIGNvbnN0IHsgcGFnZUNhcmRzIH0gPSB1c2VTaXRlQ29udGVudCgpO1xuICBjb25zdCBhY2Nlc3NvcnlDYXJkcyA9IGdldFByb2R1Y3RDYXJkcygnTGl0aGl1bSBBY2Nlc3NvcmllcycsIHBhZ2VDYXJkcyk7XG4gIHJldHVybiAoXG4gICAgPHNlY3Rpb25cbiAgICAgIGlkPVwibGl0aGl1bS1hY2Nlc3Nvcmllc1wiXG4gICAgICBhcmlhLWxhYmVsbGVkYnk9XCJsaXRoaXVtLWFjY2Vzc29yaWVzLXRpdGxlXCJcbiAgICAgIGNsYXNzTmFtZT1cImxpdGhpdW0tc2VjdGlvbi1iZyBvdmVyZmxvdy1oaWRkZW4gcHktMTAgc206cHktMTQgbGc6cHktMTZcIlxuICAgID5cbiAgICAgIDxkaXYgY2xhc3NOYW1lPVwic2VjdGlvbi1zaGVsbCB3aWRlLXNlY3Rpb24tc2hlbGwgcmV2ZWFsXCI+XG4gICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxleCBmbGV4LWNvbCBpdGVtcy1zdGFydCBqdXN0aWZ5LWJldHdlZW4gZ2FwLTQgYm9yZGVyLWIgYm9yZGVyLXNsYXRlLTIwMCBwYi01IHNtOmZsZXgtcm93IHNtOml0ZW1zLWVuZFwiPlxuICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTRcIj5cbiAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cImdyaWQgaC0xMiB3LTEyIHNocmluay0wIHBsYWNlLWl0ZW1zLWNlbnRlciByb3VuZGVkLXhsIGJnLWVtZXJhbGQtNTAgdGV4dC1lbWVyYWxkLTcwMFwiIGFyaWEtaGlkZGVuPVwidHJ1ZVwiPlxuICAgICAgICAgICAgICA8c3ZnIHZpZXdCb3g9XCIwIDAgMjQgMjRcIiBjbGFzc05hbWU9XCJoLTkgdy05XCIgZmlsbD1cIm5vbmVcIiBzdHJva2U9XCJjdXJyZW50Q29sb3JcIiBzdHJva2VXaWR0aD1cIjJcIiBzdHJva2VMaW5lY2FwPVwicm91bmRcIiBzdHJva2VMaW5lam9pbj1cInJvdW5kXCI+XG4gICAgICAgICAgICAgICAgPHBhdGggZD1cIk04IDN2NE0xNiAzdjRcIiAvPlxuICAgICAgICAgICAgICAgIDxwYXRoIGQ9XCJNNS41IDdoMTN2M2E2LjUgNi41IDAgMCAxLTYuNSA2LjVBNi41IDYuNSAwIDAgMSA1LjUgMTBWN1pcIiBmaWxsPVwiY3VycmVudENvbG9yXCIgZmlsbE9wYWNpdHk9XCIuMTZcIiAvPlxuICAgICAgICAgICAgICAgIDxwYXRoIGQ9XCJNMTIgMTYuNXYyYTMuNSAzLjUgMCAwIDEtMy41IDMuNUg3XCIgLz5cbiAgICAgICAgICAgICAgPC9zdmc+XG4gICAgICAgICAgICA8L3NwYW4+XG4gICAgICAgICAgICA8ZGl2PlxuICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9XCJzZWN0aW9uLWV5ZWJyb3cgbWItMVwiPkxpdGhpdW0gYmF0dGVyeSBjb21wb25lbnRzPC9wPlxuICAgICAgICAgICAgICA8aDIgaWQ9XCJsaXRoaXVtLWFjY2Vzc29yaWVzLXRpdGxlXCIgY2xhc3NOYW1lPVwic2VjdGlvbi1oZWFkaW5nIHRleHQtWzMycHhdIHNtOnRleHQtWzM4cHhdXCI+TGl0aGl1bSBBY2Nlc3NvcmllczwvaDI+XG4gICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICA8YVxuICAgICAgICAgICAgaHJlZj1cIi9jb250YWN0XCJcbiAgICAgICAgICAgIGNsYXNzTmFtZT1cIm1iLTEgaGlkZGVuIG1pbi1oLTExIGl0ZW1zLWNlbnRlciBnYXAtMiByb3VuZGVkLWZ1bGwgYm9yZGVyLTIgYm9yZGVyLWVtZXJhbGQtNjAwIHB4LTUgdGV4dC1zbSBmb250LWV4dHJhYm9sZCB0ZXh0LWVtZXJhbGQtODAwIHRyYW5zaXRpb24tY29sb3JzIGhvdmVyOmJnLWVtZXJhbGQtNTAgc206aW5saW5lLWZsZXhcIlxuICAgICAgICAgID5cbiAgICAgICAgICAgIEFzayBhYm91dCBhY2Nlc3NvcmllcyA8c3BhbiBhcmlhLWhpZGRlbj1cInRydWVcIj4mcmFycjs8L3NwYW4+XG4gICAgICAgICAgPC9hPlxuICAgICAgICA8L2Rpdj5cblxuICAgICAgICA8dWwgY2xhc3NOYW1lPVwiY2F0ZWdvcnktY2FyZC1ncmlkIGNhdGVnb3J5LWNhcmQtZ3JpZC0tZm91ciBtdC02IGxnOm10LThcIj5cbiAgICAgICAgICB7YWNjZXNzb3J5Q2FyZHMubWFwKChpdGVtLCBpbmRleCkgPT4gKFxuICAgICAgICAgICAgPGxpIGtleT17aXRlbS5ncm91cH0gY2xhc3NOYW1lPVwicmV2ZWFsIGgtZnVsbFwiIHN0eWxlPXt7IHRyYW5zaXRpb25EZWxheTogYCR7aW5kZXggKiA5MH1tc2AgfX0+XG4gICAgICAgICAgICAgIDxQcm9kdWN0U2VyaWVzQ2FyZCBuYW1lPXtpdGVtLmdyb3VwfSBjYXRlZ29yeT17aXRlbS5jYXRlZ29yeX0gY2F0ZWdvcnlMYWJlbD1cIkxpdGhpdW0gY29tcG9uZW50XCIgaW1hZ2U9e2l0ZW0uaW1hZ2V9IGFsdD17aXRlbS5hbHR9IGhyZWY9e3Byb2R1Y3RDYXRlZ29yeVVybChpdGVtLmNhdGVnb3J5LCBpdGVtLmdyb3VwKX0gLz5cbiAgICAgICAgICAgIDwvbGk+XG4gICAgICAgICAgKSl9XG4gICAgICAgIDwvdWw+XG5cbiAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJtdC02IHRleHQtY2VudGVyIHNtOmhpZGRlblwiPlxuICAgICAgICAgIDxhXG4gICAgICAgICAgICBocmVmPVwiL2NvbnRhY3RcIlxuICAgICAgICAgICAgY2xhc3NOYW1lPVwiaW5saW5lLWZsZXggdy1mdWxsIGp1c3RpZnktY2VudGVyIHJvdW5kZWQtbGcgYmctZW1lcmFsZC03MDAgcHgtNyBweS00IHRleHQtc20gZm9udC1leHRyYWJvbGQgdGV4dC13aGl0ZSBzaGFkb3ctbGcgc2hhZG93LWVtZXJhbGQtOTAwLzEwIHRyYW5zaXRpb24gZHVyYXRpb24tMzAwIGhvdmVyOi10cmFuc2xhdGUteS0wLjUgaG92ZXI6YmctZW1lcmFsZC04MDBcIlxuICAgICAgICAgID5cbiAgICAgICAgICAgIEFzayBhYm91dCBhY2Nlc3NvcmllcyA8c3BhbiBjbGFzc05hbWU9XCJtbC0yXCIgYXJpYS1oaWRkZW49XCJ0cnVlXCI+JnJhcnI7PC9zcGFuPlxuICAgICAgICAgIDwvYT5cbiAgICAgICAgPC9kaXY+XG4gICAgICA8L2Rpdj5cbiAgICA8L3NlY3Rpb24+XG4gICk7XG59XG4iXSwiZmlsZSI6IkU6L2MgZHJpdmUvRG93bmxvYWRzL2dyZWVudGVjaC1zaXRlLW1haW4vc3JjL2NvbXBvbmVudHMvTGl0aGl1bUFjY2Vzc29yaWVzLmpzeCJ9

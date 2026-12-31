@@ -41,6 +41,10 @@ alter table public.products
 alter table public.products
   add column if not exists card_group text;
 
+alter table public.products
+  add column if not exists gallery_images jsonb not null default '[]'::jsonb
+  check (jsonb_typeof(gallery_images) = 'array');
+
 -- On a rerun after a partial migration, an older page-card trigger may still
 -- exist. Drop it before the seed INSERT below: PostgreSQL runs BEFORE INSERT
 -- triggers even for rows that later hit ON CONFLICT DO NOTHING.

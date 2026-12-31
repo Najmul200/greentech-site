@@ -1,0 +1,187 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/src/components/SolarInverterCategories.jsx");import __vite__cjsImport0_react_jsxDevRuntime from "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=f602e832"; const jsxDEV = __vite__cjsImport0_react_jsxDevRuntime["jsxDEV"];
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope;
+let prevRefreshReg;
+let prevRefreshSig;
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+  prevRefreshReg = window.$RefreshReg$;
+  prevRefreshSig = window.$RefreshSig$;
+  window.$RefreshReg$ = RefreshRuntime.getRefreshReg("E:/c drive/Downloads/greentech-site-main/src/components/SolarInverterCategories.jsx");
+  window.$RefreshSig$ = RefreshRuntime.createSignatureFunctionForTransform;
+}
+var _s = $RefreshSig$();
+import ProductSeriesCard from "/src/components/ProductSeriesCard.jsx";
+import { getProductCards, productCategoryUrl } from "/src/data/productCardGroups.js";
+import { useSiteContent } from "/src/data/SiteContentContext.jsx";
+export default function SolarInverterCategories() {
+  _s();
+  const { pageCards } = useSiteContent();
+  const inverterCards = getProductCards("Solar Inverters", pageCards);
+  return /* @__PURE__ */ jsxDEV(
+    "section",
+    {
+      id: "solar-inverters",
+      "aria-labelledby": "solar-inverters-title",
+      className: "solar-section-bg overflow-hidden py-10 sm:py-14 lg:py-16",
+      children: /* @__PURE__ */ jsxDEV("div", { className: "section-shell wide-section-shell reveal", children: [
+        /* @__PURE__ */ jsxDEV("div", { className: "flex flex-col items-start justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-end", children: [
+          /* @__PURE__ */ jsxDEV("div", { className: "flex items-center gap-4", children: [
+            /* @__PURE__ */ jsxDEV("span", { className: "grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-700", "aria-hidden": "true", children: /* @__PURE__ */ jsxDEV("svg", { viewBox: "0 0 24 24", className: "h-9 w-9", fill: "none", stroke: "currentColor", strokeWidth: "1.9", strokeLinecap: "round", strokeLinejoin: "round", children: [
+              /* @__PURE__ */ jsxDEV("path", { d: "m4 7 14-.5 2.5 9.5H2.5L4 7Z", fill: "currentColor", fillOpacity: ".16" }, void 0, false, {
+                fileName: "E:/c drive/Downloads/greentech-site-main/src/components/SolarInverterCategories.jsx",
+                lineNumber: 38,
+                columnNumber: 17
+              }, this),
+              /* @__PURE__ */ jsxDEV("path", { d: "m8.2 6.8-1 9.2M13.1 6.6l.1 9.4M3.3 11.5h15.8M8 16l-1 3M15 16l1 3M5.5 20h12" }, void 0, false, {
+                fileName: "E:/c drive/Downloads/greentech-site-main/src/components/SolarInverterCategories.jsx",
+                lineNumber: 39,
+                columnNumber: 17
+              }, this),
+              /* @__PURE__ */ jsxDEV("path", { d: "M18.5 4.8c.6-1.7 2-2.3 3-2.3-.1 1.7-.9 2.9-2.8 3.3M18.6 5.5c-1.3-.1-2-.8-2.3-1.8 1.3-.2 2.2.2 2.8 1.3", fill: "currentColor" }, void 0, false, {
+                fileName: "E:/c drive/Downloads/greentech-site-main/src/components/SolarInverterCategories.jsx",
+                lineNumber: 40,
+                columnNumber: 17
+              }, this)
+            ] }, void 0, true, {
+              fileName: "E:/c drive/Downloads/greentech-site-main/src/components/SolarInverterCategories.jsx",
+              lineNumber: 37,
+              columnNumber: 15
+            }, this) }, void 0, false, {
+              fileName: "E:/c drive/Downloads/greentech-site-main/src/components/SolarInverterCategories.jsx",
+              lineNumber: 36,
+              columnNumber: 13
+            }, this),
+            /* @__PURE__ */ jsxDEV("div", { children: [
+              /* @__PURE__ */ jsxDEV("p", { className: "section-eyebrow mb-1", children: "Solar power solutions" }, void 0, false, {
+                fileName: "E:/c drive/Downloads/greentech-site-main/src/components/SolarInverterCategories.jsx",
+                lineNumber: 44,
+                columnNumber: 15
+              }, this),
+              /* @__PURE__ */ jsxDEV("h2", { id: "solar-inverters-title", className: "section-heading text-[32px] sm:text-[38px]", children: "Solar Inverter" }, void 0, false, {
+                fileName: "E:/c drive/Downloads/greentech-site-main/src/components/SolarInverterCategories.jsx",
+                lineNumber: 45,
+                columnNumber: 15
+              }, this)
+            ] }, void 0, true, {
+              fileName: "E:/c drive/Downloads/greentech-site-main/src/components/SolarInverterCategories.jsx",
+              lineNumber: 43,
+              columnNumber: 13
+            }, this)
+          ] }, void 0, true, {
+            fileName: "E:/c drive/Downloads/greentech-site-main/src/components/SolarInverterCategories.jsx",
+            lineNumber: 35,
+            columnNumber: 11
+          }, this),
+          /* @__PURE__ */ jsxDEV(
+            "a",
+            {
+              href: "/contact",
+              className: "mb-1 hidden min-h-11 items-center gap-2 rounded-full border-2 border-emerald-600 px-5 text-sm font-extrabold text-emerald-800 transition-colors hover:bg-emerald-50 sm:inline-flex",
+              children: [
+                "Ask about inverters ",
+                /* @__PURE__ */ jsxDEV("span", { "aria-hidden": "true", children: "→" }, void 0, false, {
+                  fileName: "E:/c drive/Downloads/greentech-site-main/src/components/SolarInverterCategories.jsx",
+                  lineNumber: 52,
+                  columnNumber: 33
+                }, this)
+              ]
+            },
+            void 0,
+            true,
+            {
+              fileName: "E:/c drive/Downloads/greentech-site-main/src/components/SolarInverterCategories.jsx",
+              lineNumber: 48,
+              columnNumber: 11
+            },
+            this
+          )
+        ] }, void 0, true, {
+          fileName: "E:/c drive/Downloads/greentech-site-main/src/components/SolarInverterCategories.jsx",
+          lineNumber: 34,
+          columnNumber: 9
+        }, this),
+        /* @__PURE__ */ jsxDEV("ul", { className: "category-card-grid category-card-grid--two mt-6 lg:mt-8", children: inverterCards.map(
+          (item, index) => /* @__PURE__ */ jsxDEV("li", { className: "reveal h-full", style: { transitionDelay: `${index * 90}ms` }, children: /* @__PURE__ */ jsxDEV(ProductSeriesCard, { name: item.group, category: item.category, categoryLabel: "Solar inverter series", image: item.image, alt: item.alt, href: productCategoryUrl(item.category, item.group) }, void 0, false, {
+            fileName: "E:/c drive/Downloads/greentech-site-main/src/components/SolarInverterCategories.jsx",
+            lineNumber: 59,
+            columnNumber: 15
+          }, this) }, item.group, false, {
+            fileName: "E:/c drive/Downloads/greentech-site-main/src/components/SolarInverterCategories.jsx",
+            lineNumber: 58,
+            columnNumber: 11
+          }, this)
+        ) }, void 0, false, {
+          fileName: "E:/c drive/Downloads/greentech-site-main/src/components/SolarInverterCategories.jsx",
+          lineNumber: 56,
+          columnNumber: 9
+        }, this),
+        /* @__PURE__ */ jsxDEV("div", { className: "mt-6 text-center sm:hidden", children: /* @__PURE__ */ jsxDEV(
+          "a",
+          {
+            href: "/contact",
+            className: "inline-flex w-full justify-center rounded-lg bg-emerald-700 px-7 py-4 text-sm font-extrabold text-white shadow-lg shadow-emerald-900/10 transition duration-300 hover:-translate-y-0.5 hover:bg-emerald-800",
+            children: [
+              "Ask about inverters ",
+              /* @__PURE__ */ jsxDEV("span", { className: "ml-2", "aria-hidden": "true", children: "→" }, void 0, false, {
+                fileName: "E:/c drive/Downloads/greentech-site-main/src/components/SolarInverterCategories.jsx",
+                lineNumber: 69,
+                columnNumber: 33
+              }, this)
+            ]
+          },
+          void 0,
+          true,
+          {
+            fileName: "E:/c drive/Downloads/greentech-site-main/src/components/SolarInverterCategories.jsx",
+            lineNumber: 65,
+            columnNumber: 11
+          },
+          this
+        ) }, void 0, false, {
+          fileName: "E:/c drive/Downloads/greentech-site-main/src/components/SolarInverterCategories.jsx",
+          lineNumber: 64,
+          columnNumber: 9
+        }, this)
+      ] }, void 0, true, {
+        fileName: "E:/c drive/Downloads/greentech-site-main/src/components/SolarInverterCategories.jsx",
+        lineNumber: 33,
+        columnNumber: 7
+      }, this)
+    },
+    void 0,
+    false,
+    {
+      fileName: "E:/c drive/Downloads/greentech-site-main/src/components/SolarInverterCategories.jsx",
+      lineNumber: 28,
+      columnNumber: 5
+    },
+    this
+  );
+}
+_s(SolarInverterCategories, "9gWbTVDvUXXGoouEztKquPFsBYg=", false, function() {
+  return [useSiteContent];
+});
+_c = SolarInverterCategories;
+var _c;
+$RefreshReg$(_c, "SolarInverterCategories");
+if (import.meta.hot && !inWebWorker) {
+  window.$RefreshReg$ = prevRefreshReg;
+  window.$RefreshSig$ = prevRefreshSig;
+}
+if (import.meta.hot && !inWebWorker) {
+  RefreshRuntime.__hmr_import(import.meta.url).then((currentExports) => {
+    RefreshRuntime.registerExportsForReactRefresh("E:/c drive/Downloads/greentech-site-main/src/components/SolarInverterCategories.jsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("E:/c drive/Downloads/greentech-site-main/src/components/SolarInverterCategories.jsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+
+//# sourceMappingURL=data:application/json;base64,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O0FBQUEscUJBQWdEO0FBQUE7QUFBQTtBQUFBLFVBSnRFO0FBQUE7QUFBQTtBQUFBO0FBQUE7QUFBQTtBQUFBO0FBQUE7QUFBQSxRQUtBLEtBTkY7QUFBQTtBQUFBO0FBQUE7QUFBQSxlQU9BO0FBQUEsV0F0Q0Y7QUFBQTtBQUFBO0FBQUE7QUFBQSxhQXVDQTtBQUFBO0FBQUEsSUE1Q0Y7QUFBQTtBQUFBO0FBQUE7QUFBQTtBQUFBO0FBQUE7QUFBQTtBQUFBLEVBNkNBO0FBRUo7QUFBQ1AsR0FuRHVCRCx5QkFBdUI7QUFBQSxVQUN2QkQsY0FBYztBQUFBO0FBQUEsS0FEZEM7QUFBdUIsSUFBQVk7QUFBQSxhQUFBQSxJQUFBIiwibmFtZXMiOlsiUHJvZHVjdFNlcmllc0NhcmQiLCJnZXRQcm9kdWN0Q2FyZHMiLCJwcm9kdWN0Q2F0ZWdvcnlVcmwiLCJ1c2VTaXRlQ29udGVudCIsIlNvbGFySW52ZXJ0ZXJDYXRlZ29yaWVzIiwiX3MiLCJwYWdlQ2FyZHMiLCJpbnZlcnRlckNhcmRzIiwibWFwIiwiaXRlbSIsImluZGV4IiwidHJhbnNpdGlvbkRlbGF5IiwiZ3JvdXAiLCJjYXRlZ29yeSIsImltYWdlIiwiYWx0IiwiX2MiXSwiaWdub3JlTGlzdCI6W10sInNvdXJjZXMiOlsiU29sYXJJbnZlcnRlckNhdGVnb3JpZXMuanN4Il0sInNvdXJjZXNDb250ZW50IjpbImltcG9ydCBQcm9kdWN0U2VyaWVzQ2FyZCBmcm9tICcuL1Byb2R1Y3RTZXJpZXNDYXJkJztcbmltcG9ydCB7IGdldFByb2R1Y3RDYXJkcywgcHJvZHVjdENhdGVnb3J5VXJsIH0gZnJvbSAnLi4vZGF0YS9wcm9kdWN0Q2FyZEdyb3Vwcyc7XG5pbXBvcnQgeyB1c2VTaXRlQ29udGVudCB9IGZyb20gJy4uL2RhdGEvU2l0ZUNvbnRlbnRDb250ZXh0JztcblxuZXhwb3J0IGRlZmF1bHQgZnVuY3Rpb24gU29sYXJJbnZlcnRlckNhdGVnb3JpZXMoKSB7XG4gIGNvbnN0IHsgcGFnZUNhcmRzIH0gPSB1c2VTaXRlQ29udGVudCgpO1xuICBjb25zdCBpbnZlcnRlckNhcmRzID0gZ2V0UHJvZHVjdENhcmRzKCdTb2xhciBJbnZlcnRlcnMnLCBwYWdlQ2FyZHMpO1xuICByZXR1cm4gKFxuICAgIDxzZWN0aW9uXG4gICAgICBpZD1cInNvbGFyLWludmVydGVyc1wiXG4gICAgICBhcmlhLWxhYmVsbGVkYnk9XCJzb2xhci1pbnZlcnRlcnMtdGl0bGVcIlxuICAgICAgY2xhc3NOYW1lPVwic29sYXItc2VjdGlvbi1iZyBvdmVyZmxvdy1oaWRkZW4gcHktMTAgc206cHktMTQgbGc6cHktMTZcIlxuICAgID5cbiAgICAgIDxkaXYgY2xhc3NOYW1lPVwic2VjdGlvbi1zaGVsbCB3aWRlLXNlY3Rpb24tc2hlbGwgcmV2ZWFsXCI+XG4gICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxleCBmbGV4LWNvbCBpdGVtcy1zdGFydCBqdXN0aWZ5LWJldHdlZW4gZ2FwLTQgYm9yZGVyLWIgYm9yZGVyLXNsYXRlLTIwMCBwYi01IHNtOmZsZXgtcm93IHNtOml0ZW1zLWVuZFwiPlxuICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTRcIj5cbiAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cImdyaWQgaC0xMiB3LTEyIHNocmluay0wIHBsYWNlLWl0ZW1zLWNlbnRlciByb3VuZGVkLXhsIGJnLWVtZXJhbGQtNTAgdGV4dC1lbWVyYWxkLTcwMFwiIGFyaWEtaGlkZGVuPVwidHJ1ZVwiPlxuICAgICAgICAgICAgICA8c3ZnIHZpZXdCb3g9XCIwIDAgMjQgMjRcIiBjbGFzc05hbWU9XCJoLTkgdy05XCIgZmlsbD1cIm5vbmVcIiBzdHJva2U9XCJjdXJyZW50Q29sb3JcIiBzdHJva2VXaWR0aD1cIjEuOVwiIHN0cm9rZUxpbmVjYXA9XCJyb3VuZFwiIHN0cm9rZUxpbmVqb2luPVwicm91bmRcIj5cbiAgICAgICAgICAgICAgICA8cGF0aCBkPVwibTQgNyAxNC0uNSAyLjUgOS41SDIuNUw0IDdaXCIgZmlsbD1cImN1cnJlbnRDb2xvclwiIGZpbGxPcGFjaXR5PVwiLjE2XCIgLz5cbiAgICAgICAgICAgICAgICA8cGF0aCBkPVwibTguMiA2LjgtMSA5LjJNMTMuMSA2LjZsLjEgOS40TTMuMyAxMS41aDE1LjhNOCAxNmwtMSAzTTE1IDE2bDEgM001LjUgMjBoMTJcIiAvPlxuICAgICAgICAgICAgICAgIDxwYXRoIGQ9XCJNMTguNSA0LjhjLjYtMS43IDItMi4zIDMtMi4zLS4xIDEuNy0uOSAyLjktMi44IDMuM00xOC42IDUuNWMtMS4zLS4xLTItLjgtMi4zLTEuOCAxLjMtLjIgMi4yLjIgMi44IDEuM1wiIGZpbGw9XCJjdXJyZW50Q29sb3JcIiAvPlxuICAgICAgICAgICAgICA8L3N2Zz5cbiAgICAgICAgICAgIDwvc3Bhbj5cbiAgICAgICAgICAgIDxkaXY+XG4gICAgICAgICAgICAgIDxwIGNsYXNzTmFtZT1cInNlY3Rpb24tZXllYnJvdyBtYi0xXCI+U29sYXIgcG93ZXIgc29sdXRpb25zPC9wPlxuICAgICAgICAgICAgICA8aDIgaWQ9XCJzb2xhci1pbnZlcnRlcnMtdGl0bGVcIiBjbGFzc05hbWU9XCJzZWN0aW9uLWhlYWRpbmcgdGV4dC1bMzJweF0gc206dGV4dC1bMzhweF1cIj5Tb2xhciBJbnZlcnRlcjwvaDI+XG4gICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICA8YVxuICAgICAgICAgICAgaHJlZj1cIi9jb250YWN0XCJcbiAgICAgICAgICAgIGNsYXNzTmFtZT1cIm1iLTEgaGlkZGVuIG1pbi1oLTExIGl0ZW1zLWNlbnRlciBnYXAtMiByb3VuZGVkLWZ1bGwgYm9yZGVyLTIgYm9yZGVyLWVtZXJhbGQtNjAwIHB4LTUgdGV4dC1zbSBmb250LWV4dHJhYm9sZCB0ZXh0LWVtZXJhbGQtODAwIHRyYW5zaXRpb24tY29sb3JzIGhvdmVyOmJnLWVtZXJhbGQtNTAgc206aW5saW5lLWZsZXhcIlxuICAgICAgICAgID5cbiAgICAgICAgICAgIEFzayBhYm91dCBpbnZlcnRlcnMgPHNwYW4gYXJpYS1oaWRkZW49XCJ0cnVlXCI+JnJhcnI7PC9zcGFuPlxuICAgICAgICAgIDwvYT5cbiAgICAgICAgPC9kaXY+XG5cbiAgICAgICAgPHVsIGNsYXNzTmFtZT1cImNhdGVnb3J5LWNhcmQtZ3JpZCBjYXRlZ29yeS1jYXJkLWdyaWQtLXR3byBtdC02IGxnOm10LThcIj5cbiAgICAgICAgICB7aW52ZXJ0ZXJDYXJkcy5tYXAoKGl0ZW0sIGluZGV4KSA9PiAoXG4gICAgICAgICAgICA8bGkga2V5PXtpdGVtLmdyb3VwfSBjbGFzc05hbWU9XCJyZXZlYWwgaC1mdWxsXCIgc3R5bGU9e3sgdHJhbnNpdGlvbkRlbGF5OiBgJHtpbmRleCAqIDkwfW1zYCB9fT5cbiAgICAgICAgICAgICAgPFByb2R1Y3RTZXJpZXNDYXJkIG5hbWU9e2l0ZW0uZ3JvdXB9IGNhdGVnb3J5PXtpdGVtLmNhdGVnb3J5fSBjYXRlZ29yeUxhYmVsPVwiU29sYXIgaW52ZXJ0ZXIgc2VyaWVzXCIgaW1hZ2U9e2l0ZW0uaW1hZ2V9IGFsdD17aXRlbS5hbHR9IGhyZWY9e3Byb2R1Y3RDYXRlZ29yeVVybChpdGVtLmNhdGVnb3J5LCBpdGVtLmdyb3VwKX0gLz5cbiAgICAgICAgICAgIDwvbGk+XG4gICAgICAgICAgKSl9XG4gICAgICAgIDwvdWw+XG5cbiAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJtdC02IHRleHQtY2VudGVyIHNtOmhpZGRlblwiPlxuICAgICAgICAgIDxhXG4gICAgICAgICAgICBocmVmPVwiL2NvbnRhY3RcIlxuICAgICAgICAgICAgY2xhc3NOYW1lPVwiaW5saW5lLWZsZXggdy1mdWxsIGp1c3RpZnktY2VudGVyIHJvdW5kZWQtbGcgYmctZW1lcmFsZC03MDAgcHgtNyBweS00IHRleHQtc20gZm9udC1leHRyYWJvbGQgdGV4dC13aGl0ZSBzaGFkb3ctbGcgc2hhZG93LWVtZXJhbGQtOTAwLzEwIHRyYW5zaXRpb24gZHVyYXRpb24tMzAwIGhvdmVyOi10cmFuc2xhdGUteS0wLjUgaG92ZXI6YmctZW1lcmFsZC04MDBcIlxuICAgICAgICAgID5cbiAgICAgICAgICAgIEFzayBhYm91dCBpbnZlcnRlcnMgPHNwYW4gY2xhc3NOYW1lPVwibWwtMlwiIGFyaWEtaGlkZGVuPVwidHJ1ZVwiPiZyYXJyOzwvc3Bhbj5cbiAgICAgICAgICA8L2E+XG4gICAgICAgIDwvZGl2PlxuICAgICAgPC9kaXY+XG4gICAgPC9zZWN0aW9uPlxuICApO1xufVxuIl0sImZpbGUiOiJFOi9jIGRyaXZlL0Rvd25sb2Fkcy9ncmVlbnRlY2gtc2l0ZS1tYWluL3NyYy9jb21wb25lbnRzL1NvbGFySW52ZXJ0ZXJDYXRlZ29yaWVzLmpzeCJ9

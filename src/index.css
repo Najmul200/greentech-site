@@ -157,8 +157,33 @@
 .hero-copy-item:nth-child(4) { animation-delay: 300ms; }
 
 .hero-slider-shell { background: linear-gradient(120deg, #0b302a, #0b1f33 55%, #075b56); }
-.hero-slider-stage { background: #0b302a; }
+.hero-slider-stage { background: #0b302a; container-type: size; }
 .hero-slider-photo { background: transparent; }
+.hero-coverflow-card {
+  width: min(66%, calc(84cqh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0b302a;
+}
+.hero-slide-backdrop,
+.hero-slide-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.hero-slide-backdrop {
+  object-fit: cover;
+  filter: blur(18px) brightness(.72);
+  transform: scale(1.08);
+}
+.hero-slide-image {
+  z-index: 1;
+  object-fit: contain;
+  object-position: center;
+}
 .hero-water-layer {
   position: absolute;
   z-index: 0;
@@ -206,6 +231,12 @@
 .hero-coverflow-card {
   transform: translate(-50%, -50%) translateX(var(--slide-shift)) scale(var(--slide-scale)) rotateY(var(--slide-angle));
   transform-style: preserve-3d;
+}
+
+@media (max-width: 639px) {
+  .hero-coverflow-card {
+    width: min(88%, calc(72cqh * 16 / 9));
+  }
 }
 
 .hero-trust-strip {

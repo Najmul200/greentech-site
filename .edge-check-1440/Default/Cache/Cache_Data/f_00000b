@@ -1,0 +1,192 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/src/components/BatteryCategories.jsx");import __vite__cjsImport0_react_jsxDevRuntime from "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=f602e832"; const jsxDEV = __vite__cjsImport0_react_jsxDevRuntime["jsxDEV"];
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope;
+let prevRefreshReg;
+let prevRefreshSig;
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+  prevRefreshReg = window.$RefreshReg$;
+  prevRefreshSig = window.$RefreshSig$;
+  window.$RefreshReg$ = RefreshRuntime.getRefreshReg("E:/c drive/Downloads/greentech-site-main/src/components/BatteryCategories.jsx");
+  window.$RefreshSig$ = RefreshRuntime.createSignatureFunctionForTransform;
+}
+var _s = $RefreshSig$();
+import ProductSeriesCard from "/src/components/ProductSeriesCard.jsx";
+import { getProductCards, productCategoryUrl } from "/src/data/productCardGroups.js";
+import { useSiteContent } from "/src/data/SiteContentContext.jsx";
+export default function BatteryCategories() {
+  _s();
+  const { pageCards } = useSiteContent();
+  const batteryCards = getProductCards("Batteries", pageCards);
+  return /* @__PURE__ */ jsxDEV(
+    "section",
+    {
+      id: "batteries",
+      "aria-labelledby": "batteries-title",
+      className: "battery-section-bg overflow-hidden py-10 sm:py-14 lg:py-16",
+      children: /* @__PURE__ */ jsxDEV("div", { className: "section-shell wide-section-shell reveal", children: [
+        /* @__PURE__ */ jsxDEV("div", { className: "flex flex-col items-start justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-end", children: [
+          /* @__PURE__ */ jsxDEV("div", { className: "flex items-center gap-4", children: [
+            /* @__PURE__ */ jsxDEV("span", { className: "grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-700", "aria-hidden": "true", children: /* @__PURE__ */ jsxDEV("svg", { viewBox: "0 0 24 24", className: "h-8 w-8", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round", children: [
+              /* @__PURE__ */ jsxDEV("path", { d: "M9 4V2.8h6V4" }, void 0, false, {
+                fileName: "E:/c drive/Downloads/greentech-site-main/src/components/BatteryCategories.jsx",
+                lineNumber: 38,
+                columnNumber: 17
+              }, this),
+              /* @__PURE__ */ jsxDEV("rect", { x: "5.5", y: "4.5", width: "13", height: "17", rx: "2.2" }, void 0, false, {
+                fileName: "E:/c drive/Downloads/greentech-site-main/src/components/BatteryCategories.jsx",
+                lineNumber: 39,
+                columnNumber: 17
+              }, this),
+              /* @__PURE__ */ jsxDEV("rect", { x: "8", y: "7.2", width: "8", height: "11.5", rx: "1", fill: "currentColor", opacity: ".14", stroke: "none" }, void 0, false, {
+                fileName: "E:/c drive/Downloads/greentech-site-main/src/components/BatteryCategories.jsx",
+                lineNumber: 40,
+                columnNumber: 17
+              }, this),
+              /* @__PURE__ */ jsxDEV("path", { d: "m13 8.8-3 4.1h2.2l-.4 3.1 3.2-4.4h-2.2l.2-2.8Z", fill: "currentColor", stroke: "none" }, void 0, false, {
+                fileName: "E:/c drive/Downloads/greentech-site-main/src/components/BatteryCategories.jsx",
+                lineNumber: 41,
+                columnNumber: 17
+              }, this)
+            ] }, void 0, true, {
+              fileName: "E:/c drive/Downloads/greentech-site-main/src/components/BatteryCategories.jsx",
+              lineNumber: 37,
+              columnNumber: 15
+            }, this) }, void 0, false, {
+              fileName: "E:/c drive/Downloads/greentech-site-main/src/components/BatteryCategories.jsx",
+              lineNumber: 36,
+              columnNumber: 13
+            }, this),
+            /* @__PURE__ */ jsxDEV("div", { children: [
+              /* @__PURE__ */ jsxDEV("p", { className: "section-eyebrow mb-1", children: "Reliable energy solutions" }, void 0, false, {
+                fileName: "E:/c drive/Downloads/greentech-site-main/src/components/BatteryCategories.jsx",
+                lineNumber: 45,
+                columnNumber: 15
+              }, this),
+              /* @__PURE__ */ jsxDEV("h2", { id: "batteries-title", className: "section-heading text-[32px] sm:text-[38px]", children: "Batteries" }, void 0, false, {
+                fileName: "E:/c drive/Downloads/greentech-site-main/src/components/BatteryCategories.jsx",
+                lineNumber: 46,
+                columnNumber: 15
+              }, this)
+            ] }, void 0, true, {
+              fileName: "E:/c drive/Downloads/greentech-site-main/src/components/BatteryCategories.jsx",
+              lineNumber: 44,
+              columnNumber: 13
+            }, this)
+          ] }, void 0, true, {
+            fileName: "E:/c drive/Downloads/greentech-site-main/src/components/BatteryCategories.jsx",
+            lineNumber: 35,
+            columnNumber: 11
+          }, this),
+          /* @__PURE__ */ jsxDEV(
+            "a",
+            {
+              href: "/contact",
+              className: "mb-1 hidden min-h-11 items-center gap-2 rounded-full border-2 border-emerald-600 px-5 text-sm font-extrabold text-emerald-800 transition-colors hover:bg-emerald-50 sm:inline-flex",
+              children: [
+                "Request battery support ",
+                /* @__PURE__ */ jsxDEV("span", { "aria-hidden": "true", children: "→" }, void 0, false, {
+                  fileName: "E:/c drive/Downloads/greentech-site-main/src/components/BatteryCategories.jsx",
+                  lineNumber: 53,
+                  columnNumber: 37
+                }, this)
+              ]
+            },
+            void 0,
+            true,
+            {
+              fileName: "E:/c drive/Downloads/greentech-site-main/src/components/BatteryCategories.jsx",
+              lineNumber: 49,
+              columnNumber: 11
+            },
+            this
+          )
+        ] }, void 0, true, {
+          fileName: "E:/c drive/Downloads/greentech-site-main/src/components/BatteryCategories.jsx",
+          lineNumber: 34,
+          columnNumber: 9
+        }, this),
+        /* @__PURE__ */ jsxDEV("ul", { className: "category-card-grid category-card-grid--four mt-6 lg:mt-8", children: batteryCards.map(
+          (item, index) => /* @__PURE__ */ jsxDEV("li", { className: "reveal h-full", style: { transitionDelay: `${index * 90}ms` }, children: /* @__PURE__ */ jsxDEV(ProductSeriesCard, { name: item.group, category: item.category, categoryLabel: "Battery series", image: item.image, alt: item.alt, href: productCategoryUrl(item.category, item.group) }, void 0, false, {
+            fileName: "E:/c drive/Downloads/greentech-site-main/src/components/BatteryCategories.jsx",
+            lineNumber: 60,
+            columnNumber: 15
+          }, this) }, item.group, false, {
+            fileName: "E:/c drive/Downloads/greentech-site-main/src/components/BatteryCategories.jsx",
+            lineNumber: 59,
+            columnNumber: 11
+          }, this)
+        ) }, void 0, false, {
+          fileName: "E:/c drive/Downloads/greentech-site-main/src/components/BatteryCategories.jsx",
+          lineNumber: 57,
+          columnNumber: 9
+        }, this),
+        /* @__PURE__ */ jsxDEV("div", { className: "mt-6 text-center sm:hidden", children: /* @__PURE__ */ jsxDEV(
+          "a",
+          {
+            href: "/contact",
+            className: "inline-flex w-full justify-center rounded-lg bg-emerald-700 px-7 py-4 text-sm font-extrabold text-white shadow-lg shadow-emerald-900/10 transition duration-300 hover:-translate-y-0.5 hover:bg-emerald-800",
+            children: [
+              "Request battery support ",
+              /* @__PURE__ */ jsxDEV("span", { className: "ml-2", "aria-hidden": "true", children: "→" }, void 0, false, {
+                fileName: "E:/c drive/Downloads/greentech-site-main/src/components/BatteryCategories.jsx",
+                lineNumber: 70,
+                columnNumber: 37
+              }, this)
+            ]
+          },
+          void 0,
+          true,
+          {
+            fileName: "E:/c drive/Downloads/greentech-site-main/src/components/BatteryCategories.jsx",
+            lineNumber: 66,
+            columnNumber: 11
+          },
+          this
+        ) }, void 0, false, {
+          fileName: "E:/c drive/Downloads/greentech-site-main/src/components/BatteryCategories.jsx",
+          lineNumber: 65,
+          columnNumber: 9
+        }, this)
+      ] }, void 0, true, {
+        fileName: "E:/c drive/Downloads/greentech-site-main/src/components/BatteryCategories.jsx",
+        lineNumber: 33,
+        columnNumber: 7
+      }, this)
+    },
+    void 0,
+    false,
+    {
+      fileName: "E:/c drive/Downloads/greentech-site-main/src/components/BatteryCategories.jsx",
+      lineNumber: 28,
+      columnNumber: 5
+    },
+    this
+  );
+}
+_s(BatteryCategories, "9gWbTVDvUXXGoouEztKquPFsBYg=", false, function() {
+  return [useSiteContent];
+});
+_c = BatteryCategories;
+var _c;
+$RefreshReg$(_c, "BatteryCategories");
+if (import.meta.hot && !inWebWorker) {
+  window.$RefreshReg$ = prevRefreshReg;
+  window.$RefreshSig$ = prevRefreshSig;
+}
+if (import.meta.hot && !inWebWorker) {
+  RefreshRuntime.__hmr_import(import.meta.url).then((currentExports) => {
+    RefreshRuntime.registerExportsForReactRefresh("E:/c drive/Downloads/greentech-site-main/src/components/BatteryCategories.jsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("E:/c drive/Downloads/greentech-site-main/src/components/BatteryCategories.jsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+
+//# sourceMappingURL=data:application/json;base64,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QUEsUUFFQSx1QkFBQyxTQUFJLFdBQVUsOEJBQ2I7QUFBQSxVQUFDO0FBQUE7QUFBQSxZQUNDLE1BQUs7QUFBQSxZQUNMLFdBQVU7QUFBQSxZQUE2TTtBQUFBO0FBQUEsY0FFL0wsdUJBQUMsVUFBSyxXQUFVLFFBQU8sZUFBWSxRQUFPLGlCQUExQztBQUFBO0FBQUE7QUFBQTtBQUFBLHFCQUFnRDtBQUFBO0FBQUE7QUFBQSxVQUoxRTtBQUFBO0FBQUE7QUFBQTtBQUFBO0FBQUE7QUFBQTtBQUFBO0FBQUEsUUFLQSxLQU5GO0FBQUE7QUFBQTtBQUFBO0FBQUEsZUFPQTtBQUFBLFdBdkNGO0FBQUE7QUFBQTtBQUFBO0FBQUEsYUF3Q0E7QUFBQTtBQUFBLElBN0NGO0FBQUE7QUFBQTtBQUFBO0FBQUE7QUFBQTtBQUFBO0FBQUE7QUFBQSxFQThDQTtBQUVKO0FBQUNQLEdBcER1QkQsbUJBQWlCO0FBQUEsVUFDakJELGNBQWM7QUFBQTtBQUFBLEtBRGRDO0FBQWlCLElBQUFZO0FBQUEsYUFBQUEsSUFBQSIsIm5hbWVzIjpbIlByb2R1Y3RTZXJpZXNDYXJkIiwiZ2V0UHJvZHVjdENhcmRzIiwicHJvZHVjdENhdGVnb3J5VXJsIiwidXNlU2l0ZUNvbnRlbnQiLCJCYXR0ZXJ5Q2F0ZWdvcmllcyIsIl9zIiwicGFnZUNhcmRzIiwiYmF0dGVyeUNhcmRzIiwibWFwIiwiaXRlbSIsImluZGV4IiwidHJhbnNpdGlvbkRlbGF5IiwiZ3JvdXAiLCJjYXRlZ29yeSIsImltYWdlIiwiYWx0IiwiX2MiXSwiaWdub3JlTGlzdCI6W10sInNvdXJjZXMiOlsiQmF0dGVyeUNhdGVnb3JpZXMuanN4Il0sInNvdXJjZXNDb250ZW50IjpbImltcG9ydCBQcm9kdWN0U2VyaWVzQ2FyZCBmcm9tICcuL1Byb2R1Y3RTZXJpZXNDYXJkJztcbmltcG9ydCB7IGdldFByb2R1Y3RDYXJkcywgcHJvZHVjdENhdGVnb3J5VXJsIH0gZnJvbSAnLi4vZGF0YS9wcm9kdWN0Q2FyZEdyb3Vwcyc7XG5pbXBvcnQgeyB1c2VTaXRlQ29udGVudCB9IGZyb20gJy4uL2RhdGEvU2l0ZUNvbnRlbnRDb250ZXh0JztcblxuZXhwb3J0IGRlZmF1bHQgZnVuY3Rpb24gQmF0dGVyeUNhdGVnb3JpZXMoKSB7XG4gIGNvbnN0IHsgcGFnZUNhcmRzIH0gPSB1c2VTaXRlQ29udGVudCgpO1xuICBjb25zdCBiYXR0ZXJ5Q2FyZHMgPSBnZXRQcm9kdWN0Q2FyZHMoJ0JhdHRlcmllcycsIHBhZ2VDYXJkcyk7XG4gIHJldHVybiAoXG4gICAgPHNlY3Rpb25cbiAgICAgIGlkPVwiYmF0dGVyaWVzXCJcbiAgICAgIGFyaWEtbGFiZWxsZWRieT1cImJhdHRlcmllcy10aXRsZVwiXG4gICAgICBjbGFzc05hbWU9XCJiYXR0ZXJ5LXNlY3Rpb24tYmcgb3ZlcmZsb3ctaGlkZGVuIHB5LTEwIHNtOnB5LTE0IGxnOnB5LTE2XCJcbiAgICA+XG4gICAgICA8ZGl2IGNsYXNzTmFtZT1cInNlY3Rpb24tc2hlbGwgd2lkZS1zZWN0aW9uLXNoZWxsIHJldmVhbFwiPlxuICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImZsZXggZmxleC1jb2wgaXRlbXMtc3RhcnQganVzdGlmeS1iZXR3ZWVuIGdhcC00IGJvcmRlci1iIGJvcmRlci1zbGF0ZS0yMDAgcGItNSBzbTpmbGV4LXJvdyBzbTppdGVtcy1lbmRcIj5cbiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImZsZXggaXRlbXMtY2VudGVyIGdhcC00XCI+XG4gICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJncmlkIGgtMTIgdy0xMiBzaHJpbmstMCBwbGFjZS1pdGVtcy1jZW50ZXIgcm91bmRlZC14bCBiZy1lbWVyYWxkLTUwIHRleHQtZW1lcmFsZC03MDBcIiBhcmlhLWhpZGRlbj1cInRydWVcIj5cbiAgICAgICAgICAgICAgPHN2ZyB2aWV3Qm94PVwiMCAwIDI0IDI0XCIgY2xhc3NOYW1lPVwiaC04IHctOFwiIGZpbGw9XCJub25lXCIgc3Ryb2tlPVwiY3VycmVudENvbG9yXCIgc3Ryb2tlV2lkdGg9XCIxLjhcIiBzdHJva2VMaW5lY2FwPVwicm91bmRcIiBzdHJva2VMaW5lam9pbj1cInJvdW5kXCI+XG4gICAgICAgICAgICAgICAgPHBhdGggZD1cIk05IDRWMi44aDZWNFwiIC8+XG4gICAgICAgICAgICAgICAgPHJlY3QgeD1cIjUuNVwiIHk9XCI0LjVcIiB3aWR0aD1cIjEzXCIgaGVpZ2h0PVwiMTdcIiByeD1cIjIuMlwiIC8+XG4gICAgICAgICAgICAgICAgPHJlY3QgeD1cIjhcIiB5PVwiNy4yXCIgd2lkdGg9XCI4XCIgaGVpZ2h0PVwiMTEuNVwiIHJ4PVwiMVwiIGZpbGw9XCJjdXJyZW50Q29sb3JcIiBvcGFjaXR5PVwiLjE0XCIgc3Ryb2tlPVwibm9uZVwiIC8+XG4gICAgICAgICAgICAgICAgPHBhdGggZD1cIm0xMyA4LjgtMyA0LjFoMi4ybC0uNCAzLjEgMy4yLTQuNGgtMi4ybC4yLTIuOFpcIiBmaWxsPVwiY3VycmVudENvbG9yXCIgc3Ryb2tlPVwibm9uZVwiIC8+XG4gICAgICAgICAgICAgIDwvc3ZnPlxuICAgICAgICAgICAgPC9zcGFuPlxuICAgICAgICAgICAgPGRpdj5cbiAgICAgICAgICAgICAgPHAgY2xhc3NOYW1lPVwic2VjdGlvbi1leWVicm93IG1iLTFcIj5SZWxpYWJsZSBlbmVyZ3kgc29sdXRpb25zPC9wPlxuICAgICAgICAgICAgICA8aDIgaWQ9XCJiYXR0ZXJpZXMtdGl0bGVcIiBjbGFzc05hbWU9XCJzZWN0aW9uLWhlYWRpbmcgdGV4dC1bMzJweF0gc206dGV4dC1bMzhweF1cIj5CYXR0ZXJpZXM8L2gyPlxuICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgPGFcbiAgICAgICAgICAgIGhyZWY9XCIvY29udGFjdFwiXG4gICAgICAgICAgICBjbGFzc05hbWU9XCJtYi0xIGhpZGRlbiBtaW4taC0xMSBpdGVtcy1jZW50ZXIgZ2FwLTIgcm91bmRlZC1mdWxsIGJvcmRlci0yIGJvcmRlci1lbWVyYWxkLTYwMCBweC01IHRleHQtc20gZm9udC1leHRyYWJvbGQgdGV4dC1lbWVyYWxkLTgwMCB0cmFuc2l0aW9uLWNvbG9ycyBob3ZlcjpiZy1lbWVyYWxkLTUwIHNtOmlubGluZS1mbGV4XCJcbiAgICAgICAgICA+XG4gICAgICAgICAgICBSZXF1ZXN0IGJhdHRlcnkgc3VwcG9ydCA8c3BhbiBhcmlhLWhpZGRlbj1cInRydWVcIj4mcmFycjs8L3NwYW4+XG4gICAgICAgICAgPC9hPlxuICAgICAgICA8L2Rpdj5cblxuICAgICAgICA8dWwgY2xhc3NOYW1lPVwiY2F0ZWdvcnktY2FyZC1ncmlkIGNhdGVnb3J5LWNhcmQtZ3JpZC0tZm91ciBtdC02IGxnOm10LThcIj5cbiAgICAgICAgICB7YmF0dGVyeUNhcmRzLm1hcCgoaXRlbSwgaW5kZXgpID0+IChcbiAgICAgICAgICAgIDxsaSBrZXk9e2l0ZW0uZ3JvdXB9IGNsYXNzTmFtZT1cInJldmVhbCBoLWZ1bGxcIiBzdHlsZT17eyB0cmFuc2l0aW9uRGVsYXk6IGAke2luZGV4ICogOTB9bXNgIH19PlxuICAgICAgICAgICAgICA8UHJvZHVjdFNlcmllc0NhcmQgbmFtZT17aXRlbS5ncm91cH0gY2F0ZWdvcnk9e2l0ZW0uY2F0ZWdvcnl9IGNhdGVnb3J5TGFiZWw9XCJCYXR0ZXJ5IHNlcmllc1wiIGltYWdlPXtpdGVtLmltYWdlfSBhbHQ9e2l0ZW0uYWx0fSBocmVmPXtwcm9kdWN0Q2F0ZWdvcnlVcmwoaXRlbS5jYXRlZ29yeSwgaXRlbS5ncm91cCl9IC8+XG4gICAgICAgICAgICA8L2xpPlxuICAgICAgICAgICkpfVxuICAgICAgICA8L3VsPlxuXG4gICAgICAgIDxkaXYgY2xhc3NOYW1lPVwibXQtNiB0ZXh0LWNlbnRlciBzbTpoaWRkZW5cIj5cbiAgICAgICAgICA8YVxuICAgICAgICAgICAgaHJlZj1cIi9jb250YWN0XCJcbiAgICAgICAgICAgIGNsYXNzTmFtZT1cImlubGluZS1mbGV4IHctZnVsbCBqdXN0aWZ5LWNlbnRlciByb3VuZGVkLWxnIGJnLWVtZXJhbGQtNzAwIHB4LTcgcHktNCB0ZXh0LXNtIGZvbnQtZXh0cmFib2xkIHRleHQtd2hpdGUgc2hhZG93LWxnIHNoYWRvdy1lbWVyYWxkLTkwMC8xMCB0cmFuc2l0aW9uIGR1cmF0aW9uLTMwMCBob3ZlcjotdHJhbnNsYXRlLXktMC41IGhvdmVyOmJnLWVtZXJhbGQtODAwXCJcbiAgICAgICAgICA+XG4gICAgICAgICAgICBSZXF1ZXN0IGJhdHRlcnkgc3VwcG9ydCA8c3BhbiBjbGFzc05hbWU9XCJtbC0yXCIgYXJpYS1oaWRkZW49XCJ0cnVlXCI+JnJhcnI7PC9zcGFuPlxuICAgICAgICAgIDwvYT5cbiAgICAgICAgPC9kaXY+XG4gICAgICA8L2Rpdj5cbiAgICA8L3NlY3Rpb24+XG4gICk7XG59XG4iXSwiZmlsZSI6IkU6L2MgZHJpdmUvRG93bmxvYWRzL2dyZWVudGVjaC1zaXRlLW1haW4vc3JjL2NvbXBvbmVudHMvQmF0dGVyeUNhdGVnb3JpZXMuanN4In0=

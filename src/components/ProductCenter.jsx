@@ -46,7 +46,7 @@ export default function ProductCenter({ selectedCategory, selectedGroup = '', pr
                       src={p.img}
                       alt={`${p.name} by A GreenTech Solution`}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+                      className="h-full w-full object-contain"
                     />
                     <span className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-slate-950/80 to-transparent px-3 pb-4 pt-10 text-center text-xs font-bold uppercase tracking-wider text-white transition-transform duration-300 group-hover:translate-y-0 group-focus-within:translate-y-0">
                       View details

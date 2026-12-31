@@ -4,7 +4,7 @@ import { PAGE_CARDS } from '../data/productCardGroups';
 const PRODUCT_IMAGE_BUCKET = 'product-images';
 const SIGNED_URL_SECONDS = 60 * 60 * 24;
 const PRODUCT_CACHE_MS = 30_000;
-const PRODUCT_COLUMNS = 'id, name, category, card_group, page_card_id, description, image_path, specifications, sort_order, is_visible, show_in_slider';
+const PRODUCT_COLUMNS = 'id, name, category, card_group, page_card_id, description, image_path, gallery_images, specifications, sort_order, is_visible, show_in_slider';
 const productCache = new Map();
 
 export const isStoredProductImage = (path = '') => path.startsWith('products/');
@@ -33,6 +33,8 @@ function mapProduct(row, imageResult) {
     pageCardId: row.page_card_id || '',
     img: privateImage ? imageResult?.signedUrl || null : row.image_path,
     imagePath: row.image_path,
+    galleryImagePaths: Array.isArray(row.gallery_images) ? row.gallery_images : [],
+    galleryImages: (Array.isArray(row.gallery_images) ? row.gallery_images : []).map((path) => isStoredProductImage(path) ? imageResults?.get(path)?.signedUrl || null : path).filter(Boolean),
     imageError: privateImage && !imageResult?.signedUrl
       ? imageResult?.error || 'The product image could not be opened.'
       : '',
@@ -45,7 +47,7 @@ function mapProduct(row, imageResult) {
 }
 
 async function mapProductsWithImages(rows) {
-  const paths = [...new Set(rows.filter((row) => isStoredProductImage(row.image_path)).map((row) => row.image_path))];
+  const paths = [...new Set(rows.flatMap((row) => [row.image_path, ...(Array.isArray(row.gallery_images) ? row.gallery_images : [])]).filter(isStoredProductImage))];
   const imageResults = new Map();
 
   if (paths.length) {
@@ -128,6 +130,7 @@ export function toProductRow(product) {
     page_card_id: product.pageCardId || null,
     description: product.description.trim(),
     image_path: product.imagePath,
+    gallery_images: product.galleryImagePaths || [],
     specifications: product.specifications
       .map(({ group = '', label = '', value = '' }) => ({
         group: group.trim(),

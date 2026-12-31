@@ -1,0 +1,174 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/src/components/ChargerCategories.jsx");import __vite__cjsImport0_react_jsxDevRuntime from "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=f602e832"; const jsxDEV = __vite__cjsImport0_react_jsxDevRuntime["jsxDEV"];
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== "undefined" && self instanceof WorkerGlobalScope;
+let prevRefreshReg;
+let prevRefreshSig;
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+  prevRefreshReg = window.$RefreshReg$;
+  prevRefreshSig = window.$RefreshSig$;
+  window.$RefreshReg$ = RefreshRuntime.getRefreshReg("E:/c drive/Downloads/greentech-site-main/src/components/ChargerCategories.jsx");
+  window.$RefreshSig$ = RefreshRuntime.createSignatureFunctionForTransform;
+}
+var _s = $RefreshSig$();
+import ProductSeriesCard from "/src/components/ProductSeriesCard.jsx";
+import { productCategoryUrl } from "/src/data/productCardGroups.js";
+import { useSiteContent } from "/src/data/SiteContentContext.jsx";
+const CHARGER_CATEGORIES = [
+  {
+    name: "Dry Battery Charger",
+    category: "Dry Battery Chargers",
+    group: "Dry Battery Charger",
+    image: "/images/Gemini_Generated_Image_dbh6sadbh6sadbh6 (2).jfif",
+    alt: "Battery charger product",
+    description: "Reliable smart charging for dry battery applications."
+  },
+  {
+    name: "Fast Battery Charger",
+    category: "Chargers",
+    group: "Fast Battery Charger",
+    image: "/images/Gemini_Generated_Image_dbh6sadbh6sadbh6.jfif",
+    alt: "Blue fast battery charger",
+    description: "High-performance charging solutions for everyday and industrial use."
+  },
+  {
+    name: "Lithium Battery Charger",
+    category: "Lithium Chargers",
+    group: "Lithium Battery Charger",
+    image: "/images/Gemini_Generated_Image_dbh6sadbh6sadbh6 (3).jfif",
+    alt: "Lithium charging product category",
+    description: "Purpose-built chargers designed for lithium battery systems."
+  }
+];
+export default function ChargerCategories() {
+  _s();
+  const { pageCards } = useSiteContent();
+  const cards = CHARGER_CATEGORIES.map((item) => ({ ...item, image: pageCards.find((card) => card.category === item.category && card.name === item.group)?.image_path || item.image }));
+  return /* @__PURE__ */ jsxDEV(
+    "section",
+    {
+      id: "chargers",
+      "aria-labelledby": "chargers-title",
+      className: "charger-section-bg overflow-hidden py-10 sm:py-14 lg:py-16",
+      children: /* @__PURE__ */ jsxDEV("div", { className: "section-shell wide-section-shell reveal", children: [
+        /* @__PURE__ */ jsxDEV("div", { className: "flex flex-col items-start justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-end", children: [
+          /* @__PURE__ */ jsxDEV("div", { className: "flex items-center gap-4", children: [
+            /* @__PURE__ */ jsxDEV("span", { className: "grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-700", "aria-hidden": "true", children: /* @__PURE__ */ jsxDEV("svg", { viewBox: "0 0 24 24", className: "h-7 w-7", fill: "currentColor", children: /* @__PURE__ */ jsxDEV("path", { d: "M13.1 2.5 5.8 13h5l-.8 8.5L18.2 11h-5.1l.8-8.5Z" }, void 0, false, {
+              fileName: "E:/c drive/Downloads/greentech-site-main/src/components/ChargerCategories.jsx",
+              lineNumber: 65,
+              columnNumber: 17
+            }, this) }, void 0, false, {
+              fileName: "E:/c drive/Downloads/greentech-site-main/src/components/ChargerCategories.jsx",
+              lineNumber: 64,
+              columnNumber: 15
+            }, this) }, void 0, false, {
+              fileName: "E:/c drive/Downloads/greentech-site-main/src/components/ChargerCategories.jsx",
+              lineNumber: 63,
+              columnNumber: 13
+            }, this),
+            /* @__PURE__ */ jsxDEV("div", { children: [
+              /* @__PURE__ */ jsxDEV("p", { className: "section-eyebrow mb-1", children: "Product series" }, void 0, false, {
+                fileName: "E:/c drive/Downloads/greentech-site-main/src/components/ChargerCategories.jsx",
+                lineNumber: 69,
+                columnNumber: 15
+              }, this),
+              /* @__PURE__ */ jsxDEV("h2", { id: "chargers-title", className: "section-heading text-[32px] sm:text-[38px]", children: "Chargers" }, void 0, false, {
+                fileName: "E:/c drive/Downloads/greentech-site-main/src/components/ChargerCategories.jsx",
+                lineNumber: 70,
+                columnNumber: 15
+              }, this)
+            ] }, void 0, true, {
+              fileName: "E:/c drive/Downloads/greentech-site-main/src/components/ChargerCategories.jsx",
+              lineNumber: 68,
+              columnNumber: 13
+            }, this)
+          ] }, void 0, true, {
+            fileName: "E:/c drive/Downloads/greentech-site-main/src/components/ChargerCategories.jsx",
+            lineNumber: 62,
+            columnNumber: 11
+          }, this),
+          /* @__PURE__ */ jsxDEV(
+            "a",
+            {
+              href: "/products?category=Chargers",
+              className: "mb-1 hidden min-h-11 items-center gap-2 rounded-full border-2 border-emerald-600 px-5 text-sm font-extrabold text-emerald-800 transition-colors hover:bg-emerald-50 sm:inline-flex",
+              children: [
+                "View All Chargers ",
+                /* @__PURE__ */ jsxDEV("span", { "aria-hidden": "true", children: "→" }, void 0, false, {
+                  fileName: "E:/c drive/Downloads/greentech-site-main/src/components/ChargerCategories.jsx",
+                  lineNumber: 77,
+                  columnNumber: 31
+                }, this)
+              ]
+            },
+            void 0,
+            true,
+            {
+              fileName: "E:/c drive/Downloads/greentech-site-main/src/components/ChargerCategories.jsx",
+              lineNumber: 73,
+              columnNumber: 11
+            },
+            this
+          )
+        ] }, void 0, true, {
+          fileName: "E:/c drive/Downloads/greentech-site-main/src/components/ChargerCategories.jsx",
+          lineNumber: 61,
+          columnNumber: 9
+        }, this),
+        /* @__PURE__ */ jsxDEV("ul", { className: "category-card-grid category-card-grid--three mt-6 lg:mt-8", children: cards.map(
+          (item, index) => /* @__PURE__ */ jsxDEV("li", { className: "reveal h-full", style: { transitionDelay: `${index * 90}ms` }, children: /* @__PURE__ */ jsxDEV(ProductSeriesCard, { name: item.name, category: item.category, categoryLabel: "Charger series", image: item.image, alt: item.alt, description: item.description, href: productCategoryUrl(item.category, item.group) }, void 0, false, {
+            fileName: "E:/c drive/Downloads/greentech-site-main/src/components/ChargerCategories.jsx",
+            lineNumber: 84,
+            columnNumber: 15
+          }, this) }, item.name, false, {
+            fileName: "E:/c drive/Downloads/greentech-site-main/src/components/ChargerCategories.jsx",
+            lineNumber: 83,
+            columnNumber: 11
+          }, this)
+        ) }, void 0, false, {
+          fileName: "E:/c drive/Downloads/greentech-site-main/src/components/ChargerCategories.jsx",
+          lineNumber: 81,
+          columnNumber: 9
+        }, this)
+      ] }, void 0, true, {
+        fileName: "E:/c drive/Downloads/greentech-site-main/src/components/ChargerCategories.jsx",
+        lineNumber: 60,
+        columnNumber: 7
+      }, this)
+    },
+    void 0,
+    false,
+    {
+      fileName: "E:/c drive/Downloads/greentech-site-main/src/components/ChargerCategories.jsx",
+      lineNumber: 55,
+      columnNumber: 5
+    },
+    this
+  );
+}
+_s(ChargerCategories, "9gWbTVDvUXXGoouEztKquPFsBYg=", false, function() {
+  return [useSiteContent];
+});
+_c = ChargerCategories;
+var _c;
+$RefreshReg$(_c, "ChargerCategories");
+if (import.meta.hot && !inWebWorker) {
+  window.$RefreshReg$ = prevRefreshReg;
+  window.$RefreshSig$ = prevRefreshSig;
+}
+if (import.meta.hot && !inWebWorker) {
+  RefreshRuntime.__hmr_import(import.meta.url).then((currentExports) => {
+    RefreshRuntime.registerExportsForReactRefresh("E:/c drive/Downloads/greentech-site-main/src/components/ChargerCategories.jsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("E:/c drive/Downloads/greentech-site-main/src/components/ChargerCategories.jsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+
+//# sourceMappingURL=data:application/json;base64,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S0FBS1YsVUFBVVUsS0FBS1QsS0FBSyxLQUEvTTtBQUFBO0FBQUE7QUFBQTtBQUFBLGlCQUFpTixLQUQxTVMsS0FBS1gsTUFBZDtBQUFBO0FBQUE7QUFBQTtBQUFBLGlCQUVBO0FBQUEsUUFDRCxLQUxIO0FBQUE7QUFBQTtBQUFBO0FBQUEsZUFNQTtBQUFBLFdBM0JGO0FBQUE7QUFBQTtBQUFBO0FBQUEsYUE0QkE7QUFBQTtBQUFBLElBakNGO0FBQUE7QUFBQTtBQUFBO0FBQUE7QUFBQTtBQUFBO0FBQUE7QUFBQSxFQWtDQTtBQUVKO0FBQUNPLEdBeEN1QkQsbUJBQWlCO0FBQUEsVUFDakJSLGNBQWM7QUFBQTtBQUFBLEtBRGRRO0FBQWlCLElBQUFXO0FBQUEsYUFBQUEsSUFBQSIsIm5hbWVzIjpbIlByb2R1Y3RTZXJpZXNDYXJkIiwicHJvZHVjdENhdGVnb3J5VXJsIiwidXNlU2l0ZUNvbnRlbnQiLCJDSEFSR0VSX0NBVEVHT1JJRVMiLCJuYW1lIiwiY2F0ZWdvcnkiLCJncm91cCIsImltYWdlIiwiYWx0IiwiZGVzY3JpcHRpb24iLCJDaGFyZ2VyQ2F0ZWdvcmllcyIsIl9zIiwicGFnZUNhcmRzIiwiY2FyZHMiLCJtYXAiLCJpdGVtIiwiZmluZCIsImNhcmQiLCJpbWFnZV9wYXRoIiwiaW5kZXgiLCJ0cmFuc2l0aW9uRGVsYXkiLCJfYyJdLCJpZ25vcmVMaXN0IjpbXSwic291cmNlcyI6WyJDaGFyZ2VyQ2F0ZWdvcmllcy5qc3giXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IFByb2R1Y3RTZXJpZXNDYXJkIGZyb20gJy4vUHJvZHVjdFNlcmllc0NhcmQnO1xuaW1wb3J0IHsgcHJvZHVjdENhdGVnb3J5VXJsIH0gZnJvbSAnLi4vZGF0YS9wcm9kdWN0Q2FyZEdyb3Vwcyc7XG5pbXBvcnQgeyB1c2VTaXRlQ29udGVudCB9IGZyb20gJy4uL2RhdGEvU2l0ZUNvbnRlbnRDb250ZXh0JztcblxuY29uc3QgQ0hBUkdFUl9DQVRFR09SSUVTID0gW1xuICB7XG4gICAgbmFtZTogJ0RyeSBCYXR0ZXJ5IENoYXJnZXInLFxuICAgIGNhdGVnb3J5OiAnRHJ5IEJhdHRlcnkgQ2hhcmdlcnMnLFxuICAgIGdyb3VwOiAnRHJ5IEJhdHRlcnkgQ2hhcmdlcicsXG4gICAgaW1hZ2U6ICcvaW1hZ2VzL0dlbWluaV9HZW5lcmF0ZWRfSW1hZ2VfZGJoNnNhZGJoNnNhZGJoNiAoMikuamZpZicsXG4gICAgYWx0OiAnQmF0dGVyeSBjaGFyZ2VyIHByb2R1Y3QnLFxuICAgIGRlc2NyaXB0aW9uOiAnUmVsaWFibGUgc21hcnQgY2hhcmdpbmcgZm9yIGRyeSBiYXR0ZXJ5IGFwcGxpY2F0aW9ucy4nLFxuICB9LFxuICB7XG4gICAgbmFtZTogJ0Zhc3QgQmF0dGVyeSBDaGFyZ2VyJyxcbiAgICBjYXRlZ29yeTogJ0NoYXJnZXJzJyxcbiAgICBncm91cDogJ0Zhc3QgQmF0dGVyeSBDaGFyZ2VyJyxcbiAgICBpbWFnZTogJy9pbWFnZXMvR2VtaW5pX0dlbmVyYXRlZF9JbWFnZV9kYmg2c2FkYmg2c2FkYmg2LmpmaWYnLFxuICAgIGFsdDogJ0JsdWUgZmFzdCBiYXR0ZXJ5IGNoYXJnZXInLFxuICAgIGRlc2NyaXB0aW9uOiAnSGlnaC1wZXJmb3JtYW5jZSBjaGFyZ2luZyBzb2x1dGlvbnMgZm9yIGV2ZXJ5ZGF5IGFuZCBpbmR1c3RyaWFsIHVzZS4nLFxuICB9LFxuICB7XG4gICAgbmFtZTogJ0xpdGhpdW0gQmF0dGVyeSBDaGFyZ2VyJyxcbiAgICBjYXRlZ29yeTogJ0xpdGhpdW0gQ2hhcmdlcnMnLFxuICAgIGdyb3VwOiAnTGl0aGl1bSBCYXR0ZXJ5IENoYXJnZXInLFxuICAgIGltYWdlOiAnL2ltYWdlcy9HZW1pbmlfR2VuZXJhdGVkX0ltYWdlX2RiaDZzYWRiaDZzYWRiaDYgKDMpLmpmaWYnLFxuICAgIGFsdDogJ0xpdGhpdW0gY2hhcmdpbmcgcHJvZHVjdCBjYXRlZ29yeScsXG4gICAgZGVzY3JpcHRpb246ICdQdXJwb3NlLWJ1aWx0IGNoYXJnZXJzIGRlc2lnbmVkIGZvciBsaXRoaXVtIGJhdHRlcnkgc3lzdGVtcy4nLFxuICB9LFxuXTtcblxuZXhwb3J0IGRlZmF1bHQgZnVuY3Rpb24gQ2hhcmdlckNhdGVnb3JpZXMoKSB7XG4gIGNvbnN0IHsgcGFnZUNhcmRzIH0gPSB1c2VTaXRlQ29udGVudCgpO1xuICBjb25zdCBjYXJkcyA9IENIQVJHRVJfQ0FURUdPUklFUy5tYXAoKGl0ZW0pID0+ICh7IC4uLml0ZW0sIGltYWdlOiBwYWdlQ2FyZHMuZmluZCgoY2FyZCkgPT4gY2FyZC5jYXRlZ29yeSA9PT0gaXRlbS5jYXRlZ29yeSAmJiBjYXJkLm5hbWUgPT09IGl0ZW0uZ3JvdXApPy5pbWFnZV9wYXRoIHx8IGl0ZW0uaW1hZ2UgfSkpO1xuICByZXR1cm4gKFxuICAgIDxzZWN0aW9uXG4gICAgICBpZD1cImNoYXJnZXJzXCJcbiAgICAgIGFyaWEtbGFiZWxsZWRieT1cImNoYXJnZXJzLXRpdGxlXCJcbiAgICAgIGNsYXNzTmFtZT1cImNoYXJnZXItc2VjdGlvbi1iZyBvdmVyZmxvdy1oaWRkZW4gcHktMTAgc206cHktMTQgbGc6cHktMTZcIlxuICAgID5cbiAgICAgIDxkaXYgY2xhc3NOYW1lPVwic2VjdGlvbi1zaGVsbCB3aWRlLXNlY3Rpb24tc2hlbGwgcmV2ZWFsXCI+XG4gICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxleCBmbGV4LWNvbCBpdGVtcy1zdGFydCBqdXN0aWZ5LWJldHdlZW4gZ2FwLTQgYm9yZGVyLWIgYm9yZGVyLXNsYXRlLTIwMCBwYi01IHNtOmZsZXgtcm93IHNtOml0ZW1zLWVuZFwiPlxuICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTRcIj5cbiAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cImdyaWQgaC0xMiB3LTEyIHNocmluay0wIHBsYWNlLWl0ZW1zLWNlbnRlciByb3VuZGVkLXhsIGJnLWVtZXJhbGQtNTAgdGV4dC1lbWVyYWxkLTcwMFwiIGFyaWEtaGlkZGVuPVwidHJ1ZVwiPlxuICAgICAgICAgICAgICA8c3ZnIHZpZXdCb3g9XCIwIDAgMjQgMjRcIiBjbGFzc05hbWU9XCJoLTcgdy03XCIgZmlsbD1cImN1cnJlbnRDb2xvclwiPlxuICAgICAgICAgICAgICAgIDxwYXRoIGQ9XCJNMTMuMSAyLjUgNS44IDEzaDVsLS44IDguNUwxOC4yIDExaC01LjFsLjgtOC41WlwiIC8+XG4gICAgICAgICAgICAgIDwvc3ZnPlxuICAgICAgICAgICAgPC9zcGFuPlxuICAgICAgICAgICAgPGRpdj5cbiAgICAgICAgICAgICAgPHAgY2xhc3NOYW1lPVwic2VjdGlvbi1leWVicm93IG1iLTFcIj5Qcm9kdWN0IHNlcmllczwvcD5cbiAgICAgICAgICAgICAgPGgyIGlkPVwiY2hhcmdlcnMtdGl0bGVcIiBjbGFzc05hbWU9XCJzZWN0aW9uLWhlYWRpbmcgdGV4dC1bMzJweF0gc206dGV4dC1bMzhweF1cIj5DaGFyZ2VyczwvaDI+XG4gICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICA8YVxuICAgICAgICAgICAgaHJlZj1cIi9wcm9kdWN0cz9jYXRlZ29yeT1DaGFyZ2Vyc1wiXG4gICAgICAgICAgICBjbGFzc05hbWU9XCJtYi0xIGhpZGRlbiBtaW4taC0xMSBpdGVtcy1jZW50ZXIgZ2FwLTIgcm91bmRlZC1mdWxsIGJvcmRlci0yIGJvcmRlci1lbWVyYWxkLTYwMCBweC01IHRleHQtc20gZm9udC1leHRyYWJvbGQgdGV4dC1lbWVyYWxkLTgwMCB0cmFuc2l0aW9uLWNvbG9ycyBob3ZlcjpiZy1lbWVyYWxkLTUwIHNtOmlubGluZS1mbGV4XCJcbiAgICAgICAgICA+XG4gICAgICAgICAgICBWaWV3IEFsbCBDaGFyZ2VycyA8c3BhbiBhcmlhLWhpZGRlbj1cInRydWVcIj4mcmFycjs8L3NwYW4+XG4gICAgICAgICAgPC9hPlxuICAgICAgICA8L2Rpdj5cblxuICAgICAgICA8dWwgY2xhc3NOYW1lPVwiY2F0ZWdvcnktY2FyZC1ncmlkIGNhdGVnb3J5LWNhcmQtZ3JpZC0tdGhyZWUgbXQtNiBsZzptdC04XCI+XG4gICAgICAgICAge2NhcmRzLm1hcCgoaXRlbSwgaW5kZXgpID0+IChcbiAgICAgICAgICAgIDxsaSBrZXk9e2l0ZW0ubmFtZX0gY2xhc3NOYW1lPVwicmV2ZWFsIGgtZnVsbFwiIHN0eWxlPXt7IHRyYW5zaXRpb25EZWxheTogYCR7aW5kZXggKiA5MH1tc2AgfX0+XG4gICAgICAgICAgICAgIDxQcm9kdWN0U2VyaWVzQ2FyZCBuYW1lPXtpdGVtLm5hbWV9IGNhdGVnb3J5PXtpdGVtLmNhdGVnb3J5fSBjYXRlZ29yeUxhYmVsPVwiQ2hhcmdlciBzZXJpZXNcIiBpbWFnZT17aXRlbS5pbWFnZX0gYWx0PXtpdGVtLmFsdH0gZGVzY3JpcHRpb249e2l0ZW0uZGVzY3JpcHRpb259IGhyZWY9e3Byb2R1Y3RDYXRlZ29yeVVybChpdGVtLmNhdGVnb3J5LCBpdGVtLmdyb3VwKX0gLz5cbiAgICAgICAgICAgIDwvbGk+XG4gICAgICAgICAgKSl9XG4gICAgICAgIDwvdWw+XG4gICAgICA8L2Rpdj5cbiAgICA8L3NlY3Rpb24+XG4gICk7XG59XG4iXSwiZmlsZSI6IkU6L2MgZHJpdmUvRG93bmxvYWRzL2dyZWVudGVjaC1zaXRlLW1haW4vc3JjL2NvbXBvbmVudHMvQ2hhcmdlckNhdGVnb3JpZXMuanN4In0=

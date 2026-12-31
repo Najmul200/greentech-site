@@ -8,12 +8,13 @@ import { fetchCategories } from '../lib/siteContent';
 const BUCKET = 'product-images';
 const emptyProduct = (sortOrder, selectedCard, unassignedOnly) => ({
   name: '', category: selectedCard?.category || (unassignedOnly ? 'Digital Display Chargers' : 'Chargers'), description: '', imagePath: '', imageFile: null,
-  specifications: [], sortOrder, isVisible: true, showInSlider: false, cardGroup: selectedCard?.name || (unassignedOnly ? '' : PRODUCT_CARD_GROUPS.Chargers[0]), pageCardId: selectedCard?.id || '',
+  galleryImagePaths: [], galleryFiles: Array(4).fill(null), specifications: [], sortOrder, isVisible: true, showInSlider: false, cardGroup: selectedCard?.name || (unassignedOnly ? '' : PRODUCT_CARD_GROUPS.Chargers[0]), pageCardId: selectedCard?.id || '',
 });
 
 function ProductForm({ initialProduct, categoryOptions, selectedCard, onClose, onSave, busy, error }) {
   const [form, setForm] = useState(() => ({ ...initialProduct, specifications: initialProduct.specifications.map((row) => ({ ...row })) }));
   const [preview, setPreview] = useState(initialProduct.imageUrl || initialProduct.imagePath || '');
+  const [galleryPreviews, setGalleryPreviews] = useState(initialProduct.galleryImages || []);
 
   useEffect(() => {
     if (!form.imageFile) {
@@ -25,7 +26,18 @@ function ProductForm({ initialProduct, categoryOptions, selectedCard, onClose, o
     return () => URL.revokeObjectURL(objectUrl);
   }, [form.imageFile, form.imagePath, initialProduct.imagePath, initialProduct.imageUrl]);
 
+  useEffect(() => {
+    const files = form.galleryFiles || Array(4).fill(null);
+    const temporaryUrls = files.map((file) => file ? URL.createObjectURL(file) : null);
+    setGalleryPreviews(files.map((file, index) => temporaryUrls[index] || initialProduct.galleryImages?.[index] || ''));
+    return () => temporaryUrls.forEach((url) => url && URL.revokeObjectURL(url));
+  }, [form.galleryFiles, initialProduct.galleryImages]);
+
   const update = (key, value) => setForm((current) => ({ ...current, [key]: value }));
+  const updateGalleryFile = (index, file) => setForm((current) => ({
+    ...current,
+    galleryFiles: (current.galleryFiles || Array(4).fill(null)).map((item, itemIndex) => itemIndex === index ? file : item),
+  }));
   const updateSpec = (index, key, value) => setForm((current) => ({
     ...current,
     specifications: current.specifications.map((row, rowIndex) => rowIndex === index ? { ...row, [key]: value } : row),
@@ -67,7 +79,7 @@ function ProductForm({ initialProduct, categoryOptions, selectedCard, onClose, o
 
             <aside className="space-y-3">
               <p className="text-sm font-bold text-slate-800">Product image</p>
-              <div className="grid aspect-[4/3] place-items-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+              <div className="grid aspect-[16/9] place-items-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
                 {preview ? <img src={preview} alt="Product preview" className="h-full w-full object-contain p-2" /> : <span className="px-4 text-center text-xs text-slate-500">Choose an image to see a preview</span>}
               </div>
               <label className="inline-flex min-h-10 w-full cursor-pointer items-center justify-center rounded-lg border border-slate-300 px-3 text-sm font-bold text-slate-700 hover:bg-slate-50">{form.imageFile ? 'Choose a different image' : form.imagePath ? 'Replace image' : 'Upload image'}<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) update('imageFile', file); }} /></label>

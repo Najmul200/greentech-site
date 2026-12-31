@@ -87,7 +87,7 @@ export default function HeroSlider({ products = [] }) {
               aria-current={active ? 'true' : undefined}
               aria-hidden={!visible}
               tabIndex={visible ? 0 : -1}
-              className="hero-slider-photo hero-coverflow-card absolute left-1/2 top-1/2 z-0 h-[84%] w-[66%] rounded-xl p-0 shadow-[0_22px_55px_rgba(0,0,0,0.25)] transition-[transform,opacity,box-shadow] duration-300 ease-out max-sm:h-[72%] max-sm:w-[88%]"
+              className="hero-slider-photo hero-coverflow-card absolute left-1/2 top-1/2 z-0 rounded-xl p-0 shadow-[0_22px_55px_rgba(0,0,0,0.25)] transition-[transform,opacity,box-shadow] duration-300 ease-out"
               style={{
                 '--slide-shift': `${offset * 100}%`,
                 '--slide-shift-mobile': `${offset * 78}%`,
@@ -98,7 +98,8 @@ export default function HeroSlider({ products = [] }) {
                 pointerEvents: visible ? 'auto' : 'none',
               }}
             >
-              <img src={slide.src} alt={slide.alt} loading={index === 0 ? 'eager' : 'lazy'} className="h-full w-full rounded-xl object-contain object-center" draggable="false" />
+              <img src={slide.src} alt="" aria-hidden="true" loading={index === 0 ? 'eager' : 'lazy'} className="hero-slide-backdrop" draggable="false" />
+              <img src={slide.src} alt={slide.alt} loading={index === 0 ? 'eager' : 'lazy'} className="hero-slide-image" draggable="false" />
             </button>
           );
         })}
